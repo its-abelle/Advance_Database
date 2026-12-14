@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COSC 451 CAT pack</title>
+<meta name="claude:search" content="A revision pack for an Advanced Database Systems unit: a cheat sheet of core concepts and six mock CATs set in university exam format, each question with a hidden model answer to reveal. Covers query processing and optimization, relational algebra, indexing, data warehousing, database security, distributed databases and object databases. Works like a printed past-paper booklet with a marking scheme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#eaf5ef);--em:#00a86b;--pink:light-dark(#ffd6e0,#3a1d26);--card:light-dark(#f4fbf7,#0b2219);--line:light-dark(#cfe9dc,#1d3a2e);--mute:light-dark(#4a5a52,#9db8aa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:19px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--em);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding-top:36px;padding-bottom:36px;align-items:center}
+header p{font-size:17px;max-width:60ch;margin:.3em 0}
+.freq{background:#fff;color:#0b0b0b;padding:18px 18px 12px;border:3px solid #0b0b0b}
+.freq h3{font-size:15px;margin-bottom:10px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:8px;align-items:center;font-size:13.5px;margin:5px 0}
+.bar i{display:block;height:16px;background:#00a86b}
+.bar i.hot{background:#e0456b}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--ink)}
+nav .wrap{display:flex;gap:6px;align-items:center;padding-top:8px;padding-bottom:8px}
+nav .scroll{display:flex;gap:6px;flex:1}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;padding:9px 12px;border-radius:6px;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:var(--pink)}
+button{font:inherit;font-weight:700;background:var(--ink);color:var(--bg);border:0;border-radius:6px;padding:10px 14px;min-height:44px;cursor:pointer;flex:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e0456b;outline-offset:2px}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+.pink{background:var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.pink .c{background:var(--bg)}
+.c ul{margin:.3em 0;padding-left:1.15em}.c li{margin:.2em 0}
+pre{background:light-dark(#0b0b0b,#000);color:#d9f7e8;padding:12px 14px;border-radius:6px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;margin:.6em 0}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--em);color:#fff}
+.paper{background:var(--bg);border:3px solid var(--ink);max-width:900px;margin:0 auto;padding:22px clamp(14px,4vw,34px)}
+.ph{text-align:center;font-weight:800;line-height:1.35}
+.ph small{display:block;font-weight:600}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:700;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:6px 0;margin:12px 0}
+.q{margin:16px 0;padding-left:2.1em;position:relative}
+.q>b.n{position:absolute;left:0;top:0}
+.mk{float:right;font-weight:700;margin-left:10px}
+details.ans{margin:8px 0 0;border-left:4px solid var(--em);background:var(--card);border-radius:0 6px 6px 0}
+details.ans summary{cursor:pointer;font-weight:700;color:var(--em);padding:10px 12px;min-height:44px}
+details.ans>div{padding:0 14px 12px}
+.tip{background:var(--pink);padding:10px 14px;border-radius:6px;font-weight:600}
+.lead{font-size:17px;color:var(--mute);max-width:70ch}
+@media(max-width:800px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.bar{grid-template-columns:7.5em minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+<div>
+<h1>COSC 451 Advanced Database Systems: CAT pack</h1>
+<p>Built from the 3 distinct Chuka University past papers in the repository (Mar 2021, Sep 2021 and the Nov 2021 resit; a fourth paper is a duplicate). The lecturer repeats questions almost word for word, so every past-paper question is here with a model answer.</p>
+<p><b>Plan:</b> read the cheat sheet (20 min), then attempt each mock CAT before opening the answers. CATs 1–3 carry the most marks.</p>
+</div>
+<div class="freq">
+<h3>How often each topic appeared in the past papers (pink = in every paper)</h3>
+<div id="bars"></div>
+</div>
+</div></header>
+
+<nav><div class="wrap">
+<div class="scroll">
+<a href="#concepts">Cheat sheet</a><a href="#cat1">CAT 1 · SQL & processing</a><a href="#cat2">CAT 2 · Indexing</a><a href="#cat3">CAT 3 · Query trees</a><a href="#cat4">CAT 4 · Warehouse</a><a href="#cat5">CAT 5 · Security & DDBMS</a><a href="#cat6">CAT 6 · Models & OODB</a><a href="#extra">Long answers</a>
+</div>
+<button id="tog" type="button">Show all answers</button>
+</div></nav>
+
+<!-- ================= CHEAT SHEET ================= -->
+<section id="concepts" class="pink"><div class="wrap">
+<h2>Cheat sheet: the basic concepts</h2>
+<p class="lead">If you only have 20 minutes, read this section. Each card covers one exam topic.</p>
+<div class="grid">
+
+<div class="c"><h3>Query processing</h3>
+<ul><li><b>Query processing</b>: everything involved in getting data out: translating SQL into low-level operations, optimizing, executing.</li>
+<li><b>Steps</b>: 1 Parsing & translation (scanner, parser, validator → RA/query tree) → 2 Optimization → 3 Code generation → 4 Execution by the runtime DB processor.</li>
+<li><b>Query tree</b>: leaves = relations, internal nodes = RA operations, root = result; executed bottom-up.</li>
+<li><b>Query optimization</b>: choosing the cheapest of the many equivalent execution plans.</li></ul></div>
+
+<div class="c"><h3>Optimizer architecture</h3>
+<ul><li><b>Rewriter</b>: heuristic transformations (push σ, π down; flatten views).</li>
+<li><b>Planner</b>: searches plans (e.g. dynamic programming) and picks the cheapest.</li>
+<li><b>Algebraic space</b>: join orders and tree shapes considered.</li>
+<li><b>Method-structure space</b>: algorithms (nested-loop / hash / sort-merge join, index vs scan).</li>
+<li><b>Cost model</b>: cost formulas (I/O, CPU, memory, communication).</li>
+<li><b>Size-distribution estimator</b>: result sizes from catalog statistics.</li></ul></div>
+
+<div class="c"><h3>Heuristic rules for trees</h3>
+<ul><li>Split AND conditions into separate σ.</li><li><b>Push σ down</b> to the leaves.</li><li>Do the most restrictive σ and joins first.</li><li>Replace × + σ with ⋈.</li><li><b>Push π down</b>: keep only the columns needed.</li><li>GROUP BY → γ, HAVING → σ above γ, ORDER BY → τ at the root.</li></ul></div>
+
+<div class="c"><h3>Relational algebra symbols</h3>
+<ul><li>σ select (rows) · π project (columns) · ⋈ join · × Cartesian product</li>
+<li>∪ union · ∩ intersection · − difference · ÷ division ("for every") · ρ rename</li>
+<li>γ grouping/aggregation: <code>job γ AVG(salary)→avg (Emp)</code></li>
+<li>"red <b>and</b> green part" → ∩ of two queries; "every part" → ÷</li></ul></div>
+
+<div class="c"><h3>Joins</h3>
+<ul><li><b>Equi-join</b>: condition uses only <b>=</b>; both join columns appear in the result.</li>
+<li><b>Non-equi join</b>: uses &lt;, &gt;, ≤, ≥, ≠, BETWEEN.</li>
+<li><b>Inner join</b>: only rows that match in both tables.</li>
+<li><b>Natural join</b>: equi-join on all columns with the same name; the duplicate column is removed.</li>
+<li><b>Theta join</b>: any comparison θ. Outer join: inner join + unmatched rows padded with NULL.</li></ul></div>
+
+<div class="c"><h3>Indexing</h3>
+<ul><li><b>Index</b>: search key + pointer structure for fast lookup without scanning the file.</li>
+<li><code>CREATE INDEX idx ON table(col);</code></li>
+<li><b>Clustered</b>: rows physically stored in key order; only one per table. <b>Non-clustered</b>: separate structure with pointers; many per table.</li>
+<li><b>B+ tree</b>: balanced; data pointers only in leaves; leaves linked; O(log n).</li>
+<li><b>Evaluation factors</b>: access types, access time, insertion time, deletion time, space overhead.</li></ul></div>
+
+<div class="c"><h3>Data warehouse</h3>
+<ul><li>Inmon: <b>subject-oriented, integrated, time-variant, non-volatile</b>, for decision support.</li>
+<li><b>ETL</b>: Extract from sources → Transform (clean, standardise, integrate, aggregate) in staging → Load into the DW.</li>
+<li><b>Multidimensional model</b>: data cube; fact table (measures) + dimension tables (time, product, location).</li>
+<li>Schemas: star, snowflake, fact constellation. OLAP ops: roll-up, drill-down, slice, dice, pivot.</li></ul></div>
+
+<div class="c"><h3>OLTP vs OLAP</h3>
+<ul><li>OLTP: current, detailed, normalised, many short INSERT/UPDATE transactions, clerks.</li>
+<li>OLAP / DW: historical, summarised, denormalised (star), complex read-only queries, managers/analysts.</li>
+<li>DB = operational store · DW = integrated historical store · Data mart = one department's subset · Data mining = <b>process</b> of discovering patterns.</li></ul></div>
+
+<div class="c"><h3>Security</h3>
+<ul><li><b>CIA goals</b>: Confidentiality, Integrity, Availability.</li>
+<li><b>Threats</b>: loss of confidentiality, loss of integrity, loss of availability (+ theft & fraud, loss of privacy).</li>
+<li><b>Controls</b>: authorization/access control, views, encryption, backup & recovery, integrity constraints, audit trails, RAID, firewalls.</li>
+<li><b>Security</b> = protecting from unauthorised access; <b>integrity</b> = data is correct and consistent.</li></ul></div>
+
+<div class="c"><h3>Distributed DBMS</h3>
+<ul><li>Data spread over sites linked by a network but seen as one database.</li>
+<li>Characteristics: distribution transparency (location, fragmentation, replication), replication, local autonomy, distributed query and transaction processing (2PC), reliability.</li>
+<li><b>Homogeneous</b>: same DBMS at all sites. <b>Heterogeneous</b>: different DBMSs, data models or OSs (needs gateways).</li></ul></div>
+
+<div class="c"><h3>Architecture & models</h3>
+<ul><li><b>3-tier</b>: Presentation (client) → Application (business logic server) → Data (DB server).</li>
+<li><b>Hierarchical</b>: tree; each child has one parent (1:N). <b>Network</b>: graph; a member can have many owners (M:N). <b>Relational</b>: tables linked by PK/FK.</li>
+<li><b>Relation</b> = table; <b>relationship</b> = association between entities (ER).</li></ul></div>
+
+<div class="c"><h3>Object databases & modern DBMS</h3>
+<ul><li><b>Encapsulation</b>: state + methods bundled, internals hidden. <b>Inheritance</b>: subclass gets superclass attributes and methods. <b>Polymorphism</b>: the same operation behaves differently by class.</li>
+<li>Complex applications: CAD/CAM, CASE, multimedia, GIS, office systems.</li>
+<li>Modern DBMS: real-world entities, tables, data independence, less redundancy, consistency, SQL, ACID, multi-user concurrency, multiple views, security, backup/recovery.</li></ul></div>
+
+</div></div></section>
+
+<!-- ================= CAT 1 ================= -->
+<section id="cat1"><div class="wrap">
+<div class="paper">
+<div class="ph">CHUKA UNIVERSITY<small>CONTINUOUS ASSESSMENT TEST: MOCK 1</small><small>EXAMINATION FOR BACHELOR OF SCIENCE IN COMPUTER SCIENCE</small>COSC 451: ADVANCED DATABASE SYSTEMS</div>
+<div class="meta"><span>STREAMS: BSC. COMP. SCI (Y4S1)</span><span>TIME: 1 HOUR</span></div>
+<p><b>INSTRUCTIONS:</b> Answer ALL questions. (30 Marks)</p>
+
+<div class="q"><b class="n">a)</b><span class="mk">(4 Marks)</span>Define the following terms as applied in database systems: i. Relational algebra ii. Schema iii. Query optimization iv. Query processing
+<details class="ans"><summary>Show answer</summary><div>
+<p><b>i. Relational algebra</b>: a procedural query language made up of operations (σ, π, ⋈, ∪, −, ×, ÷) that take relations as input and produce a new relation as output. It is the formal basis of SQL.</p>
+<p><b>ii. Schema</b>: the overall logical structure of the database (tables, attributes, data types, keys, constraints and relationships). It rarely changes, unlike the instance.</p>
+<p><b>iii. Query optimization</b>: the process of choosing the most efficient execution plan (lowest estimated cost) from the many equivalent plans for a query.</p>
+<p><b>iv. Query processing</b>: the activities involved in extracting data from a database: translating a high-level query into low-level operations, optimizing it and executing it to return the result.</p>
+</div></details></div>
+
+<div class="q"><b class="n">b)</b><span class="mk">(1 Mark)</span>What is a query tree?
+<details class="ans"><summary>Show answer</summary><div><p>A tree data structure that represents a relational algebra expression: the <b>input relations are the leaves</b>, the <b>relational algebra operations are the internal nodes</b>, and the root gives the final result. It is executed from the leaves up.</p></div></details></div>
+
+<div class="q"><b class="n">c)</b><span class="mk">(1 Mark)</span>Give the syntax for creating an index in SQL.
+<details class="ans"><summary>Show answer</summary><div><pre>CREATE [UNIQUE] INDEX index_name ON table_name (column1, column2, ...);
+-- e.g. CREATE INDEX idx_emp_name ON Employee(name);</pre></div></details></div>
+
+<div class="q"><b class="n">d)</b><span class="mk">(3 Marks)</span>Write the SQL to list all employees whose name begins with an 'S'.
+<details class="ans"><summary>Show answer</summary><div><pre>SELECT *
+FROM Employee
+WHERE name LIKE 'S%';</pre><p>% matches any number of characters after S. Relational algebra: <code>σ name LIKE 'S%' (Employee)</code>.</p></div></details></div>
+
+<div class="q"><b class="n">e)</b><span class="mk">(4 Marks)</span>Write the SQL to list the average salary for each job type. Do not display the average if it is less than 2000.
+<details class="ans"><summary>Show answer</summary><div><pre>SELECT job, AVG(salary) AS avg_sal
+FROM Employee
+GROUP BY job
+HAVING AVG(salary) &gt;= 2000;</pre><p>GROUP BY forms one group per job; <b>HAVING</b> (not WHERE) filters groups after aggregation.</p></div></details></div>
+
+<div class="q"><b class="n">f)</b><span class="mk">(4 Marks)</span>Write a relational algebra expression equivalent to e) above.
+<details class="ans"><summary>Show answer</summary><div><pre>π job, avg_sal ( σ avg_sal ≥ 2000 ( job γ AVG(salary) → avg_sal (Employee) ) )</pre>
+<p>γ groups by job and computes AVG(salary) as avg_sal; σ removes groups whose average is below 2000 (the HAVING clause); π displays job and avg_sal.</p></div></details></div>
+
+<div class="q"><b class="n">g)</b><span class="mk">(6 Marks)</span>Explain the steps in query processing.
+<details class="ans"><summary>Show answer</summary><div>
+<pre>SQL query → [Parser & Translator] → RA expression / query tree
+          → [Query Optimizer] ←(statistics in catalog)
+          → execution plan → [Code Generator]
+          → [Runtime DB Processor / Evaluation engine] ↔ Database → Result</pre>
+<p><b>1. Parsing & translation</b>: the scanner identifies tokens, the parser checks syntax, and the validator checks that relations and attributes exist (data dictionary) and that the user has rights. The query is translated into an internal form (relational algebra / query tree).</p>
+<p><b>2. Optimization</b>: the optimizer generates equivalent plans using equivalence rules and heuristics, estimates their cost from catalog statistics, and chooses the cheapest execution plan.</p>
+<p><b>3. Evaluation / execution</b>: the code generator produces code for the plan, and the runtime database processor executes it against the database and returns the result to the user.</p></div></details></div>
+
+<div class="q"><b class="n">h)</b><span class="mk">(4 Marks)</span>State four reasons why query optimization is important.
+<details class="ans"><summary>Show answer</summary><div><ul>
+<li>Reduces <b>response time</b>, so users get results faster.</li>
+<li>Minimises <b>resource usage</b> (disk I/O, CPU, memory).</li>
+<li>Increases <b>throughput</b>: more queries are processed in a multi-user system.</li>
+<li>Users can write <b>declarative SQL</b> without worrying about efficiency, because the system picks the best plan.</li>
+<li>Reduces <b>communication cost</b> in distributed databases, and is essential for very large databases.</li></ul></div></details></div>
+
+<div class="q"><b class="n">i)</b><span class="mk">(3 Marks)</span>Describe the difference between an equi-join and a non-equi join.
+<details class="ans"><summary>Show answer</summary><div>
+<p><b>Equi-join</b>: the join condition uses only the equality operator (=) to match values. E.g. <code>SELECT * FROM Emp E, Dept D WHERE E.deptno = D.deptno;</code></p>
+<p><b>Non-equi join</b>: the join condition uses an operator other than = (&lt;, &gt;, ≤, ≥, ≠, BETWEEN). E.g. <code>SELECT E.name, G.grade FROM Emp E, SalGrade G WHERE E.sal BETWEEN G.losal AND G.hisal;</code></p>
+<p>An equi-join matches identical values, usually PK = FK; a non-equi join matches values within a range or by comparison.</p></div></details></div>
+</div></div></section>
+
+<!-- ================= CAT 2 ================= -->
+<section id="cat2"><div class="wrap">
+<div class="paper">
+<div class="ph">CHUKA UNIVERSITY<small>CONTINUOUS ASSESSMENT TEST: MOCK 2</small>COSC 451: ADVANCED DATABASE SYSTEMS</div>
+<div class="meta"><span>STREAMS: BSC. COMP. SCI (Y4S1)</span><span>TIME: 1 HOUR</span></div>
+<p><b>INSTRUCTIONS:</b> Answer ALL questions. (30 Marks)</p>
+
+<div class="q"><b class="n">a)</b><span class="mk">(3 Marks)</span>What is an index in file organization? Explain two reasons why we need indexes in file organization.
+<details class="ans"><summary>Show answer</summary><div>
+<p>An <b>index</b> is an auxiliary access structure made of entries of the form (search-key value, pointer to the record or block). It speeds up retrieval of records on the search key, like the index at the back of a book.</p>
+<ul><li><b>Faster retrieval</b>: records are located directly instead of scanning the whole file, which means fewer disk I/Os.</li>
+<li><b>Efficient sorting, range queries and joins</b>, and <b>enforcing uniqueness</b> (unique/primary key index).</li></ul></div></details></div>
+
+<div class="q"><b class="n">b)</b><span class="mk">(6 Marks)</span>Describe the advantages and disadvantages of indexes.
+<details class="ans"><summary>Show answer</summary><div><table><tr><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td>Faster data retrieval (SELECT with WHERE)</td><td>Need extra storage space</td></tr>
+<tr><td>Faster joins, ORDER BY and GROUP BY</td><td>Slow down INSERT, UPDATE and DELETE because the index must be updated</td></tr>
+<tr><td>Enforce uniqueness of values (UNIQUE / PK)</td><td>Maintenance overhead (fragmentation, rebuilding); too many indexes waste resources and add little on small tables or low-selectivity columns</td></tr></table></div></details></div>
+
+<div class="q"><b class="n">c)</b><span class="mk">(5 Marks)</span>List the factors to be considered in evaluating an index.
+<details class="ans"><summary>Show answer</summary><div><ol>
+<li><b>Access types</b>: the types of access supported efficiently (a specific value, or a range of values).</li>
+<li><b>Access time</b>: time to find a data item or set of items.</li>
+<li><b>Insertion time</b>: time to insert a new item, including updating the index.</li>
+<li><b>Deletion time</b>: time to delete an item, including updating the index.</li>
+<li><b>Space overhead</b>: additional space occupied by the index structure.</li></ol></div></details></div>
+
+<div class="q"><b class="n">d)</b><span class="mk">(6 Marks)</span>With an aid of an illustration explain the difference between B+ tree and Clustered indexing as applied in DBMS.
+<details class="ans"><summary>Show answer</summary><div>
+<p><b>B+ tree index</b>: a balanced multilevel tree <i>data structure</i>. Internal nodes store only keys used to guide the search; <b>all data pointers are in the leaf nodes</b>; leaves are <b>linked</b> sequentially, so range queries are fast; every root-to-leaf path has the same length, giving O(log n) search; it adjusts itself on insert and delete.</p>
+<pre>                 [30]
+               /      \
+        [10 | 20]      [40 | 50]
+        /   |   \      /   |   \
+leaves: [5,8]→[10,15]→[20,25]→[30,35]→[40,45]→[50,55]
+        (each key → pointer to its record)</pre>
+<p><b>Clustered index</b>: a way of organising data in which the <b>table rows are physically stored in the same order as the index key</b>. There can be only <b>one</b> per table. It is usually built as a B+ tree whose leaf level is the data pages themselves.</p>
+<pre>Clustered on regno → data pages are stored sorted:
+Page 1: 101 Ann | 102 Ben | 103 Cate
+Page 2: 104 Dan | 105 Eve | 106 Fay</pre>
+<p><b>Difference</b>: B+ tree is the <i>structure</i> of an index and its leaves can just point to data stored anywhere; clustering describes the <i>physical order of the data</i> matching the key.</p></div></details></div>
+
+<div class="q"><b class="n">e)</b><span class="mk">(4 Marks)</span>With aid of an example differentiate between clustered index and non-clustered indexing.
+<details class="ans"><summary>Show answer</summary><div><table><tr><th>Clustered</th><th>Non-clustered</th></tr>
+<tr><td>Rows are physically sorted by the index key</td><td>A separate structure holding key + pointer (row locator); the data is not reordered</td></tr>
+<tr><td>Only one per table</td><td>Many per table</td></tr>
+<tr><td>Leaf level = the data itself; faster for range queries</td><td>Needs an extra lookup from the index to the row</td></tr></table>
+<p><b>Example</b>: in a <code>Student</code> table clustered on <code>regno</code>, the rows are stored in regno order, like the words in a dictionary. A non-clustered index on <code>surname</code> (<code>CREATE INDEX idx_sn ON Student(surname)</code>) is a separate sorted list of surnames with pointers to the rows, like the index at the back of a textbook.</p></div></details></div>
+
+<div class="q"><b class="n">f)</b><span class="mk">(6 Marks)</span>With the aid of diagram describe the query optimizer architecture.
+<details class="ans"><summary>Show answer</summary><div>
+<pre>              Query (from parser)
+                    │
+              ┌───────────┐
+              │ REWRITER  │  ← rewriting stage (declarative)
+              └─────┬─────┘
+                    │
+              ┌───────────┐   ┌─────────────────────┐
+              │  PLANNER  │◄─►│ Algebraic Space     │
+              │           │◄─►│ Method-Structure Sp.│
+              │           │◄─►│ Cost Model          │
+              └─────┬─────┘   └──────────┬──────────┘
+                    │         ┌──────────▼──────────┐
+                    │         │ Size-Distribution   │
+                    │         │ Estimator           │
+                    │         └─────────────────────┘
+                    ▼
+          Execution plan → code generator → execution</pre>
+<ul><li><b>Rewriter</b>: applies transformations that are always beneficial (push selections down, flatten views and nested queries), producing equivalent queries.</li>
+<li><b>Planner</b>: the main module. It uses a search strategy (e.g. dynamic programming) to explore possible plans and selects the cheapest.</li>
+<li><b>Algebraic space</b>: decides which orderings of operations (join orders, tree shapes) are considered.</li>
+<li><b>Method-structure space</b>: decides which implementation choices are available (join algorithm: nested loop, sort-merge, hash; access path: index or scan).</li>
+<li><b>Cost model</b>: formulas that estimate the cost of each plan (I/O, CPU, memory, communication).</li>
+<li><b>Size-distribution estimator</b>: estimates sizes of relations and intermediate results and the distribution of attribute values, using catalog statistics and histograms.</li></ul></div></details></div>
+</div></div></section>
+
+<!-- ================= CAT 3 ================= -->
+<section id="cat3"><div class="wrap">
+<div class="paper">
+<div class="ph">CHUKA UNIVERSITY<small>CONTINUOUS ASSESSMENT TEST: MOCK 3</small>COSC 451: ADVANCED DATABASE SYSTEMS</div>
+<div class="meta"><span>STREAMS: BSC. COMP. SCI (Y4S1)</span><span>TIME: 1 HOUR</span></div>
+<p><b>INSTRUCTIONS:</b> Answer ALL questions. (30 Marks)</p>
+
+<div class="q"><b class="n">a)</b><span class="mk">(8 Marks)</span>Convert the following SQL query into a relational algebra expression tree that places σ and π operators so as to minimize the amount of data the system must process.
+<pre>select C.name, sum(L.extPrice) sales from LineItem L, Orders O, Customer C, Nation N
+where L.oid=O.oid and O.cid=C.cid and C.nid=N.nid and N.name = 'Canada' and
+O.orderdate &gt; '2010-12-31' and julianday(L.shipdate) - julianday(O.orderdate) &gt; 90
+group by C.name having average(L.qty) &lt; 10 order by sales desc</pre>
+<details class="ans"><summary>Show answer</summary><div>
+<pre>τ sales DESC                                         ← ORDER BY
+  │
+π C.name, sales
+  │
+σ avgqty &lt; 10                                        ← HAVING
+  │
+γ C.name ; SUM(L.extPrice)→sales, AVG(L.qty)→avgqty  ← GROUP BY
+  │
+π C.name, L.extPrice, L.qty
+  │
+σ julianday(L.shipdate) − julianday(O.orderdate) &gt; 90
+  │
+⋈ L.oid = O.oid
+ ├── π oid, extPrice, qty, shipdate
+ │      └── LineItem L
+ └── π O.oid, C.name, O.orderdate
+        └── ⋈ O.cid = C.cid
+             ├── π oid, cid, orderdate
+             │      └── σ orderdate &gt; '2010-12-31'
+             │             └── Orders O
+             └── π C.cid, C.name
+                    └── ⋈ C.nid = N.nid
+                         ├── π cid, name, nid
+                         │      └── Customer C
+                         └── π nid
+                                └── σ N.name = 'Canada'
+                                       └── Nation N</pre>
+<p><b>Points that earn marks:</b></p>
+<ul><li>σ N.name='Canada' and σ orderdate&gt;'2010-12-31' are pushed down to the leaves, so the tables are shrunk before any join.</li>
+<li>π keeps only the attributes needed higher up (oid, cid, nid, name, extPrice, qty, dates).</li>
+<li>The most selective join comes first: Nation (1 row) ⋈ Customer, then Orders, then LineItem.</li>
+<li>The shipdate − orderdate condition refers to both L and O, so it can only be applied after L ⋈ O.</li>
+<li>GROUP BY → γ, HAVING → σ above γ, ORDER BY → τ at the root.</li></ul></div></details></div>
+
+<div class="q"><b class="n">b)</b><span class="mk">(10 Marks)</span>Consider the following tables: Product (ProductNo, ItemName, Price), Shop (shopID, location), Stocked (ProductNo, shopID, amount) and the query:
+<pre>SELECT Product.price, Shop.Location FROM Product
+JOIN Stocked ON Stocked.productno = product.productno
+JOIN Shop ON Shop.shopID = Stocked.ShopID
+WHERE Product.ItemName = 'Navy Suit' AND Shop.location = 'London';</pre>
+Draw the query tree that corresponds to the most efficient way of processing this query.
+<details class="ans"><summary>Show answer</summary><div>
+<p><b>Initial (canonical, inefficient) tree</b>: π price, location ( σ ItemName='Navy Suit' ∧ location='London' ∧ joins ( Product × Stocked × Shop ) ), which builds a huge Cartesian product.</p>
+<p><b>Optimised tree:</b></p>
+<pre>                      π price, location
+                             │
+               ⋈ Stocked.shopID = Shop.shopID
+              /                              \
+     π price, shopID                    π shopID, location
+            │                                 │
+ ⋈ Product.productNo = Stocked.productNo  σ location = 'London'
+      /                      \                │
+π productNo, price     π productNo, shopID   Shop
+      │                       │
+σ ItemName = 'Navy Suit'    Stocked
+      │
+   Product</pre>
+<p><b>Justification</b>: (1) the selections are pushed down, so Product shrinks to the Navy Suit rows and Shop to the London shops before joining; (2) the Cartesian products are replaced with joins; (3) projections drop unused columns (ItemName, amount), so intermediate results are smaller; (4) the small filtered Product result is joined with Stocked first, then with the filtered Shop result; (5) π at the root gives price and location.</p></div></details></div>
+
+<div class="q"><b class="n">c)</b><span class="mk">(10 Marks)</span>Consider the schema: Suppliers (sid, sname, address), Parts (pid, pname, color), Catalog (sid, pid, cost). Write relational algebra to:
+i. Find the names of suppliers who supply some red part. ii. Find the sids of suppliers who supply some red or green part. iii. Find the sids of suppliers who supply some red part or are at 221 Packer Ave. iv. Find the sids of suppliers who supply some red part and some green part. v. Find the sids of suppliers who supply every part. (2 marks each)
+<details class="ans"><summary>Show answer</summary><div>
+<pre>i.   π sname ( ( π pid (σ color='red' (Parts)) ) ⋈ Catalog ⋈ Suppliers )
+
+ii.  π sid ( ( π pid (σ color='red' ∨ color='green' (Parts)) ) ⋈ Catalog )
+
+iii. π sid ( (π pid σ color='red' (Parts)) ⋈ Catalog )
+       ∪
+     π sid ( σ address='221 Packer Ave' (Suppliers) )
+
+iv.  π sid ( (π pid σ color='red' (Parts)) ⋈ Catalog )
+       ∩
+     π sid ( (π pid σ color='green' (Parts)) ⋈ Catalog )
+
+v.   ( π sid, pid (Catalog) ) ÷ ( π pid (Parts) )</pre>
+<p>Note iv: you <b>cannot</b> write σ color='red' ∧ color='green', because no single part has both colours. Find each set separately and intersect them (∩). Note v: "every" means <b>division ÷</b>.</p>
+<p>SQL for i (in case they ask): <code>SELECT DISTINCT S.sname FROM Suppliers S, Catalog C, Parts P WHERE S.sid=C.sid AND C.pid=P.pid AND P.color='red';</code></p></div></details></div>
+
+<div class="q"><b class="n">d)</b><span class="mk">(2 Marks)</span>Write the relational algebra version of: <code>Select regno, Surname, Othernames From student Where DOB &gt; 20/3/1988</code>
+<details class="ans"><summary>Show answer</summary><div><pre>π regno, Surname, Othernames ( σ DOB &gt; '20/03/1988' (Student) )</pre><p>σ filters the rows (WHERE); π picks the columns (SELECT list).</p></div></details></div>
+</div></div></section>
+
+<!-- ================= CAT 4 ================= -->
+<section id="cat4"><div class="wrap">
+<div class="paper">
+<div class="ph">CHUKA UNIVERSITY<small>CONTINUOUS ASSESSMENT TEST: MOCK 4</small>COSC 451: ADVANCED DATABASE SYSTEMS</div>
+<div class="meta"><span>STREAMS: BSC. COMP. SCI (Y4S1)</span><span>TIME: 1 HOUR</span></div>
+<p><b>INSTRUCTIONS:</b> Answer ALL questions. (30 Marks)</p>
+
+<div class="q"><b class="n">a)</b><span class="mk">(8 Marks)</span>Differentiate between Database, Data warehouse, Data Mart and Data Mining.
+<details class="ans"><summary>Show answer</summary><div><ul>
+<li><b>Database</b>: an organised collection of related, current, operational data managed by a DBMS to support day-to-day transactions (OLTP), e.g. a bank's customer accounts database. It is normalised and updated constantly.</li>
+<li><b>Data warehouse</b>: a large, central, subject-oriented, integrated, time-variant and non-volatile store of historical data drawn from many sources, used for enterprise-wide analysis and decision making (OLAP).</li>
+<li><b>Data mart</b>: a smaller subset of a data warehouse focused on a single department or subject area (e.g. a Sales or Finance mart). It is cheaper and faster to build and serves a specific user group.</li>
+<li><b>Data mining</b>: not a store but a <b>process</b> of analysing large data sets (often in the warehouse) to discover hidden patterns, trends and relationships using techniques such as classification, clustering and association rules, e.g. "customers who buy bread also buy milk".</li></ul></div></details></div>
+
+<div class="q"><b class="n">b)</b><span class="mk">(5 Marks)</span>With the help of a diagram, discuss the process of moving data from various sources into the data warehouse.
+<details class="ans"><summary>Show answer</summary><div>
+<pre> SOURCES               STAGING AREA                 WAREHOUSE          ACCESS
+ Operational DBs ┐
+ Flat files      ├─EXTRACT─► [ TRANSFORM:     ] ─LOAD─► [ DATA      ] ─► Data marts
+ ERP / CRM       │           [ clean, filter, ]         [ WAREHOUSE ] ─► OLAP, reports
+ External data   ┘           [ integrate,     ]         [ + METADATA] ─► Data mining
+                             [ aggregate      ]                          dashboards</pre>
+<p>This is the <b>ETL process</b>:</p>
+<ul><li><b>Extract</b>: relevant data is read and copied from heterogeneous source systems (full or incremental/changed-data extraction).</li>
+<li><b>Transform</b>: in the staging area the data is cleaned, standardised, de-duplicated, integrated and summarised so it is consistent.</li>
+<li><b>Load</b>: the transformed data is written into the warehouse (initial load, then periodic incremental refresh), indexes and aggregates are built, and metadata is updated.</li>
+<li>End users then access it through data marts, OLAP and reporting tools.</li></ul></div></details></div>
+
+<div class="q"><b class="n">c)</b><span class="mk">(5 Marks)</span>State and explain five steps of data transformation.
+<details class="ans"><summary>Show answer</summary><div><ol>
+<li><b>Selection/filtering</b>: choose only the records and fields needed for the warehouse.</li>
+<li><b>Cleansing</b>: correct errors, fill missing values and remove duplicates.</li>
+<li><b>Standardisation/conversion</b>: make formats uniform (dates, units, currencies, codes such as M/F vs 1/0).</li>
+<li><b>Integration/joining</b>: merge data from several sources and resolve key conflicts (surrogate keys).</li>
+<li><b>Summarisation/aggregation</b>: compute totals and averages at the required level (daily sales → monthly).</li>
+<li>Also: <b>splitting</b> (full name → first/last), <b>derivation/enrichment</b> (profit = sales − cost).</li></ol></div></details></div>
+
+<div class="q"><b class="n">d)</b><span class="mk">(4 Marks)</span>With the aid of a diagram, discuss the multi-dimensional data model of the data warehouse.
+<details class="ans"><summary>Show answer</summary><div>
+<p>Data is viewed as a <b>data cube</b>: numeric <b>facts/measures</b> (sales amount, units sold) are analysed along several <b>dimensions</b> (Time, Product, Location). Each cell holds the measure for one combination of dimension values. Dimensions have hierarchies (day → month → quarter → year), which allow roll-up and drill-down.</p>
+<pre>            Product                       Time_dim    Product_dim
+              ▲                                \       /
+              │  ┌───────┐                  ┌───────────────┐
+              │ ╱│      ╱│                  │  SALES_FACT   │
+              │┌───────┐ │                  │ time_key  FK  │
+              ││ │ ●   │ │  ● = sales of    │ product_key FK│
+              ││ └─────│─┘  product P in    │ location_keyFK│
+              ││╱      │╱   location L      │ units, amount │
+              │└───────┘─────► Time         └───────────────┘
+             ╱             at time T               /
+            ▼ Location                     Location_dim
+          (data cube)                    (star schema)</pre>
+<p>It is implemented as a <b>star schema</b>: a central fact table holding foreign keys and measures, surrounded by dimension tables.</p></div></details></div>
+
+<div class="q"><b class="n">e)</b><span class="mk">(4 Marks)</span>Describe the following concepts of data warehousing: subject orientation, integration, time variance, non-volatility.
+<details class="ans"><summary>Show answer</summary><div><ul>
+<li><b>Subject-oriented</b>: organised around major business subjects (customer, product, sales) instead of applications or processes, so it supports analysis.</li>
+<li><b>Integrated</b>: data from different sources is made consistent in naming, formats, units and codes (e.g. gender as M/F, 1/0 or male/female becomes one standard).</li>
+<li><b>Time-variant</b>: stores historical data over a long period (5–10 years), and every record has a time element, which allows trend analysis.</li>
+<li><b>Non-volatile</b>: once loaded, data is not updated or deleted; it is only read. New data is added periodically.</li></ul></div></details></div>
+
+<div class="q"><b class="n">f)</b><span class="mk">(4 Marks)</span>Differentiate OLTP and OLAP.
+<details class="ans"><summary>Show answer</summary><div><table><tr><th>OLTP</th><th>OLAP</th></tr>
+<tr><td>Supports day-to-day operations/transactions</td><td>Supports analysis and decision making</td></tr>
+<tr><td>Current, detailed data</td><td>Historical, summarised, integrated data</td></tr>
+<tr><td>Short INSERT/UPDATE/DELETE transactions, many users (clerks)</td><td>Complex, mostly read-only queries; fewer users (managers, analysts)</td></tr>
+<tr><td>Normalised (ER, 3NF), volatile</td><td>Denormalised (star/snowflake), non-volatile</td></tr>
+<tr><td>Measured in transactions per second</td><td>Measured in query response time</td></tr></table></div></details></div>
+</div></div></section>
+
+<!-- ================= CAT 5 ================= -->
+<section id="cat5"><div class="wrap">
+<div class="paper">
+<div class="ph">CHUKA UNIVERSITY<small>CONTINUOUS ASSESSMENT TEST: MOCK 5</small>COSC 451: ADVANCED DATABASE SYSTEMS</div>
+<div class="meta"><span>STREAMS: BSC. COMP. SCI (Y4S1)</span><span>TIME: 1 HOUR</span></div>
+<p><b>INSTRUCTIONS:</b> Answer ALL questions. (30 Marks)</p>
+
+<div class="q"><b class="n">a)</b><span class="mk">(3 Marks)</span>Explain three goals and threats of database security.
+<details class="ans"><summary>Show answer</summary><div><table><tr><th>Goal</th><th>Threat</th></tr>
+<tr><td><b>Confidentiality</b>: only authorised users can view the data</td><td><b>Loss of confidentiality</b>: unauthorised disclosure, theft, eavesdropping</td></tr>
+<tr><td><b>Integrity</b>: data is modified only by authorised users in authorised ways and stays accurate</td><td><b>Loss of integrity</b>: unauthorised or accidental modification, corruption</td></tr>
+<tr><td><b>Availability</b>: data and systems are accessible to authorised users when needed</td><td><b>Loss of availability</b>: denial of service, hardware failure, ransomware, disasters</td></tr></table></div></details></div>
+
+<div class="q"><b class="n">b)</b><span class="mk">(6 Marks)</span>Describe TWO possible security controls for each of the following threats: i. Loss of confidentiality ii. Loss of integrity iii. Loss of availability.
+<details class="ans"><summary>Show answer</summary><div>
+<p><b>i. Loss of confidentiality</b>: (1) <b>authentication and access control</b> (GRANT/REVOKE, role-based access, least privilege, <b>views</b> to hide sensitive columns); (2) <b>encryption</b> of data at rest and in transit.</p>
+<p><b>ii. Loss of integrity</b>: (1) <b>integrity constraints</b> (PK, FK, CHECK, NOT NULL) and input validation; (2) <b>audit trails/logging</b> and concurrency control (locking, transactions), so unauthorised changes are detected and conflicting updates are prevented.</p>
+<p><b>iii. Loss of availability</b>: (1) <b>backup and recovery</b> procedures (regular, off-site backups, transaction logs); (2) <b>redundancy</b>: RAID, replication, failover servers, UPS, plus firewalls against DoS.</p></div></details></div>
+
+<div class="q"><b class="n">c)</b><span class="mk">(6 Marks)</span>Kibe is developing a database for her client. The client needs a less secure system because they would spend less money. Can you advise the client of Kibe on the need to have strong database security?
+<details class="ans"><summary>Show answer</summary><div><ul>
+<li><b>A breach costs far more than security</b>: lost data, recovery costs, downtime, lawsuits and fines exceed the savings.</li>
+<li><b>Legal compliance</b>: the Kenya Data Protection Act 2019 requires personal data to be protected, and failure attracts penalties.</li>
+<li><b>Reputation and customer trust</b>: customers leave an organisation whose data has been leaked.</li>
+<li><b>Data integrity</b>: management decisions rely on correct data, and security prevents fraud and tampering.</li>
+<li><b>Availability / business continuity</b>: protection against ransomware, DoS and disasters keeps the business running.</li>
+<li><b>Protects confidential information and intellectual property</b> (trade secrets, financial records) from competitors and insiders.</li>
+<li>Many controls are <b>cheap</b> (access control, views, strong passwords, backups, patching, staff training), so strong security does not have to be expensive.</li></ul></div></details></div>
+
+<div class="q"><b class="n">d)</b><span class="mk">(4 Marks)</span>State and explain four characteristics of a distributed DBMS.
+<details class="ans"><summary>Show answer</summary><div><ul>
+<li><b>Data is distributed</b> across several sites (by fragmentation, horizontal or vertical) that are connected by a communication network.</li>
+<li><b>Distribution transparency</b>: users see one logical database and don't need to know where data is stored, how it is fragmented or whether it is replicated (location, fragmentation and replication transparency).</li>
+<li><b>Replication</b>: copies of data are kept at several sites to improve availability, reliability and local performance.</li>
+<li><b>Local autonomy</b>: each site has its own DBMS and can manage its local data independently.</li>
+<li><b>Distributed query processing and transaction management</b>: queries are executed across sites, and distributed transactions use the two-phase commit protocol to remain atomic.</li>
+<li><b>Reliability</b>: failure of one site does not bring the whole system down.</li></ul></div></details></div>
+
+<div class="q"><b class="n">e)</b><span class="mk">(4 Marks)</span>Differentiate between homogeneous and heterogeneous distributed databases.
+<details class="ans"><summary>Show answer</summary><div><table><tr><th>Homogeneous</th><th>Heterogeneous</th></tr>
+<tr><td>All sites use the <b>same DBMS</b> software (e.g. all Oracle) and the same data model</td><td>Sites may use <b>different DBMSs</b> (Oracle, MySQL, SQL Server), data models or operating systems</td></tr>
+<tr><td>Sites are aware of each other and cooperate</td><td>Needs gateways/middleware to translate queries and schemas</td></tr>
+<tr><td>Easier to design, manage and query</td><td>More complex; usually formed by integrating existing systems (federated/multidatabase)</td></tr></table></div></details></div>
+
+<div class="q"><b class="n">f)</b><span class="mk">(4 Marks)</span>With the help of a diagram, discuss the three-tier architecture of the client-server architecture.
+<details class="ans"><summary>Show answer</summary><div>
+<pre>┌──────────────────────────────┐
+│ TIER 1: PRESENTATION (Client)│ browser / GUI: user interface
+└──────────────┬───────────────┘
+               │ request / response (HTTP)
+┌──────────────▼───────────────┐
+│ TIER 2: APPLICATION SERVER   │ business logic, rules,
+│ (middle tier)                │ validation, processing
+└──────────────┬───────────────┘
+               │ SQL via ODBC / JDBC
+┌──────────────▼───────────────┐
+│ TIER 3: DATABASE SERVER      │ DBMS: stores data, runs
+│ (data tier)                  │ queries, security, concurrency
+└──────────────────────────────┘</pre>
+<ul><li><b>Presentation tier</b>: the client interface where the user enters requests and views results.</li>
+<li><b>Application tier</b>: processes requests using business logic and passes data requests to the database.</li>
+<li><b>Data tier</b>: the DBMS stores and manages the data.</li>
+<li><b>Advantages</b>: better security (the client never accesses the DB directly), scalability, easier maintenance, and centralised, reusable business logic.</li></ul></div></details></div>
+
+<div class="q"><b class="n">g)</b><span class="mk">(3 Marks)</span>Distinguish between data security and data integrity.
+<details class="ans"><summary>Show answer</summary><div><p><b>Data security</b> is protecting data against <b>unauthorised</b> access, disclosure, modification or destruction, using authentication, authorization, encryption and auditing. It is about <i>who</i> can access the data.</p>
+<p><b>Data integrity</b> is ensuring data is <b>accurate, valid and consistent</b> throughout its life, using constraints (PK, FK, CHECK, NOT NULL), validation and transactions. It is about whether the data is <i>correct</i>.</p></div></details></div>
+</div></div></section>
+
+<!-- ================= CAT 6 ================= -->
+<section id="cat6"><div class="wrap">
+<div class="paper">
+<div class="ph">CHUKA UNIVERSITY<small>CONTINUOUS ASSESSMENT TEST: MOCK 6</small>COSC 451: ADVANCED DATABASE SYSTEMS</div>
+<div class="meta"><span>STREAMS: BSC. COMP. SCI (Y4S1)</span><span>TIME: 1 HOUR</span></div>
+<p><b>INSTRUCTIONS:</b> Answer ALL questions. (30 Marks)</p>
+
+<div class="q"><b class="n">a)</b><span class="mk">(3 Marks)</span>Differentiate between a relationship and a relation in a database model.
+<details class="ans"><summary>Show answer</summary><div><p>A <b>relation</b> is a <b>table</b> in the relational model: a set of tuples (rows) with the same attributes (columns), e.g. STUDENT(regno, name, dob).</p>
+<p>A <b>relationship</b> is an <b>association between two or more entities</b> in the ER model, e.g. STUDENT <i>enrols in</i> COURSE. It has a cardinality (1:1, 1:N, M:N) and is implemented with foreign keys or a separate table (e.g. ENROLMENT).</p></div></details></div>
+
+<div class="q"><b class="n">b)</b><span class="mk">(3 Marks)</span>Explain encapsulation, inheritance and polymorphism as used in object databases.
+<details class="ans"><summary>Show answer</summary><div><ul>
+<li><b>Encapsulation</b>: an object bundles its state (attributes) and behaviour (methods) together and hides its internal structure. Other objects access it only through its public methods/interface.</li>
+<li><b>Inheritance</b>: a subclass automatically gets the attributes and methods of its superclass and can add its own, e.g. Student and Lecturer inherit from Person. This supports reuse.</li>
+<li><b>Polymorphism</b>: the same operation name behaves differently depending on the class of the object, e.g. area() for Circle vs Rectangle (operator overloading, late binding).</li></ul></div></details></div>
+
+<div class="q"><b class="n">c)</b><span class="mk">(4 Marks)</span>Explain any two types of complex applications that prompt the use of object databases instead of relational databases.
+<details class="ans"><summary>Show answer</summary><div><ul>
+<li><b>CAD/CAM (engineering design)</b>: designs contain deeply nested, complex parts with many versions and long transactions that are hard to flatten into tables.</li>
+<li><b>Multimedia systems</b>: store images, audio and video, which are large complex objects with their own operations (play, resize).</li>
+<li><b>GIS (geographic information systems)</b>: spatial objects (maps, regions, roads) with complex shapes and spatial operations.</li>
+<li><b>CASE tools and office information systems</b>: complex structured documents and program designs.</li></ul>
+<p>Reason: they need complex user-defined types, object identity, versioning and a close match to object-oriented programming languages.</p></div></details></div>
+
+<div class="q"><b class="n">d)</b><span class="mk">(6 Marks)</span>Describe the structures and rules governing each of the following DBMS models: i. Hierarchical ii. Relational iii. Network.
+<details class="ans"><summary>Show answer</summary><div>
+<p><b>i. Hierarchical</b>: data is organised as an upside-down <b>tree</b> of records linked by parent–child relationships. <i>Rules</i>: there is one root; <b>each child has exactly one parent</b> (1:N only); a child cannot exist without its parent (deleting a parent deletes its children); access goes from the root downwards; M:N needs duplication. E.g. IBM IMS.</p>
+<p><b>ii. Relational</b>: data is stored in <b>tables (relations)</b> of rows and columns, linked by keys. <i>Rules</i>: each row is unique (primary key); values are atomic; <b>entity integrity</b> (PK cannot be null); <b>referential integrity</b> (an FK must match an existing PK or be null); row and column order don't matter. Queried with SQL. E.g. MySQL, Oracle.</p>
+<p><b>iii. Network</b>: data is organised as a <b>graph</b> of record types connected by <b>sets</b> (owner–member). <i>Rules</i>: <b>a member can have many owners</b>, so M:N is supported; each set type has one owner type and one or more member types; navigation uses pointers. E.g. CODASYL/IDMS.</p></div></details></div>
+
+<div class="q"><b class="n">e)</b><span class="mk">(8 Marks)</span>You have been recently employed as a database expert by ABC, which uses a modern DBMS. Briefly explain any eight characteristics of a modern DBMS.
+<details class="ans"><summary>Show answer</summary><div><ol>
+<li><b>Real-world entity</b>: models real-world entities and their attributes (e.g. student, course).</li>
+<li><b>Relation-based tables</b>: data is stored in tables, which are easy to understand.</li>
+<li><b>Isolation of data and application / data independence</b>: data is separate from programs, so structure changes don't break applications.</li>
+<li><b>Less redundancy</b>: normalisation removes duplicate data.</li>
+<li><b>Consistency</b>: integrity constraints keep the data accurate and consistent.</li>
+<li><b>Query language</b>: SQL allows efficient retrieval and manipulation.</li>
+<li><b>ACID properties</b>: transactions are atomic, consistent, isolated and durable.</li>
+<li><b>Multi-user and concurrent access</b>: many users work at the same time without conflicts.</li>
+<li><b>Multiple views</b>: different users see different views of the data.</li>
+<li><b>Security</b>: authentication and access rights restrict access.</li>
+<li><b>Backup and recovery</b> from failures.</li></ol></div></details></div>
+
+<div class="q"><b class="n">f)</b><span class="mk">(6 Marks)</span>With an aid of an illustration in each case explain the use of the following OLAP processes: i. Drill-down ii. Slicing
+<details class="ans"><summary>Show answer</summary><div>
+<p><b>i. Drill-down</b>: moving from summarised data to more detailed data by stepping <b>down a dimension's hierarchy</b> (year → quarter → month) or adding a dimension. It is the opposite of roll-up. Use: finding out what lies behind a total.</p>
+<pre>Sales 2024 (year):  10M
+   ▼ drill-down on Time
+Q1: 2M | Q2: 3M | Q3: 2M | Q4: 3M
+   ▼ drill-down on Q2
+Apr: 1M | May: 0.8M | Jun: 1.2M</pre>
+<p><b>ii. Slicing</b>: selecting <b>one value of one dimension</b>, which cuts a 2-D slice (sub-cube) out of the cube. Use: focusing on a single period, product or region.</p>
+<pre>Cube: Time × Product × Location
+Slice where Time = 'Q1':
+            Nairobi  Mombasa  Kisumu
+Phones        120      80       40
+Laptops        60      30       20</pre>
+<p>(Dice = select on two or more dimensions; roll-up = aggregate upwards; pivot = rotate the axes.)</p></div></details></div>
+</div></div></section>
+
+<!-- ================= EXTRA ================= -->
+<section id="extra" class="pink"><div class="wrap">
+<h2>Long-answer questions (8–10 mark style)</h2>
+<p class="lead">These came up as the longer questions in the exams. If a CAT has a section B, it will look like these.</p>
+<div class="paper">
+
+<div class="q"><b class="n">1.</b><span class="mk">(8 Marks)</span>Explain the steps involved in cost-based query optimization.
+<details class="ans"><summary>Show answer</summary><div><ol>
+<li><b>Parse and translate</b> the query into an initial query tree (relational algebra).</li>
+<li><b>Generate alternative equivalent plans</b> using equivalence rules (different join orders, positions of selections and projections).</li>
+<li><b>Choose access methods and algorithms</b> for each operation: table scan vs index scan; nested-loop, sort-merge or hash join.</li>
+<li><b>Estimate the size of intermediate results</b> using catalog statistics: number of tuples, number of blocks, number of distinct values V(A,r), selectivity, histograms.</li>
+<li><b>Estimate the cost of each plan</b> using the cost components: disk access (I/O, dominant), CPU, memory usage, storage of intermediate results, communication cost.</li>
+<li><b>Select the plan with the lowest estimated cost</b> (dynamic programming prunes the search space), generate code and execute it.</li></ol></div></details></div>
+
+<div class="q"><b class="n">2.</b><span class="mk">(9 Marks)</span>Use query optimization trees to illustrate optimization as applied in database systems.
+<details class="ans"><summary>Show answer</summary><div>
+<p>Example: <code>SELECT E.name FROM Employee E, Dept D WHERE E.dno = D.dno AND D.dname = 'Sales';</code></p>
+<pre>INITIAL (canonical) TREE            OPTIMISED TREE
+π name                              π name
+  │                                   │
+σ E.dno=D.dno ∧ dname='Sales'       ⋈ E.dno = D.dno
+  │                                 /            \
+  ×                            π name, dno     π dno
+ / \                               │              │
+E   D                           Employee     σ dname='Sales'
+                                                  │
+                                                Dept</pre>
+<ul><li>Step 1: start with the canonical tree (× of all relations, one σ, π at the top).</li>
+<li>Step 2: split the conjunctive σ and <b>push σ dname='Sales' down</b> to Dept.</li>
+<li>Step 3: <b>replace × + join condition with ⋈</b>.</li>
+<li>Step 4: <b>push π down</b>, keeping only name and dno.</li>
+<li>Result: instead of |E|×|D| tuples, only Sales employees are joined, which greatly reduces I/O.</li></ul></div></details></div>
+
+<div class="q"><b class="n">3.</b><span class="mk">(10 Marks)</span>Organizations are constantly faced with the deliberate theft or criminal destruction of computerized data or services. Discuss threats and risks to stored data and data in transit, and outline the strategies to self-shield and the mitigation efforts an organization may employ.
+<details class="ans"><summary>Show answer</summary><div>
+<p><b>Threats to stored data (at rest)</b>: theft of storage media or backups; unauthorised or insider access and privilege abuse; SQL injection; malware and ransomware; accidental or malicious deletion; hardware failure, fire or floods; weak or default passwords.</p>
+<p><b>Threats to data in transit</b>: eavesdropping/sniffing; man-in-the-middle attacks; session hijacking; data tampering or modification; spoofing; denial of service on the network.</p>
+<p><b>Strategies and mitigation:</b></p><ol>
+<li><b>Encryption</b>: at rest (TDE, disk encryption) and in transit (TLS/SSL, VPNs).</li>
+<li><b>Strong authentication</b> (MFA, password policy) and <b>access control</b> (RBAC, least privilege, views).</li>
+<li><b>Firewalls, IDS/IPS</b> and network segmentation.</li>
+<li><b>Parameterised queries and input validation</b> against SQL injection.</li>
+<li><b>Regular patching</b> of the DBMS and OS.</li>
+<li><b>Auditing and monitoring</b> of database activity.</li>
+<li><b>Backups</b> (off-site/cloud) and a <b>disaster recovery plan</b>.</li>
+<li><b>Physical security</b> of server rooms.</li>
+<li><b>Security policies, staff training</b> and vetting.</li>
+<li><b>Antivirus/anti-malware</b>, data masking and data loss prevention.</li></ol></div></details></div>
+
+<div class="q"><b class="n">4.</b><span class="mk">(8 Marks)</span>A data administrator intending to create a data warehouse needs to be alive to the problems of implementation. Advise the DA on what challenges to expect.
+<details class="ans"><summary>Show answer</summary><div><ol>
+<li><b>Poor data quality</b> in the source systems (dirty, missing, inconsistent data).</li>
+<li><b>Integrating heterogeneous sources</b> with different formats, platforms and meanings.</li>
+<li><b>High cost</b> of hardware, software and skilled staff.</li>
+<li><b>Underestimating ETL resources</b>: ETL takes most of the time and effort.</li>
+<li><b>Large storage and performance/scalability</b> requirements as the data grows.</li>
+<li><b>Changing or unclear user requirements</b> and business goals.</li>
+<li><b>Security and privacy</b> of consolidated sensitive data.</li>
+<li><b>Long development time</b>, plus maintenance, metadata management and data refresh.</li>
+<li><b>User resistance</b>, the need for training, and lack of top-management support.</li></ol></div></details></div>
+
+<div class="q"><b class="n">5.</b><span class="mk">(4 Marks)</span>Discuss any four components of a data warehouse.
+<details class="ans"><summary>Show answer</summary><div><ul>
+<li><b>Source data</b>: operational databases, external data, flat files and archives.</li>
+<li><b>Data staging (ETL)</b>: extraction, transformation and loading tools.</li>
+<li><b>Data storage</b>: the warehouse database (relational or multidimensional) and the data marts.</li>
+<li><b>Metadata</b>: "data about data" (sources, structures, transformation rules).</li>
+<li><b>Information delivery / end-user access tools</b>: query, reporting, OLAP and data mining tools.</li>
+<li><b>Management and control</b>: security, backup and monitoring.</li></ul></div></details></div>
+
+<div class="q"><b class="n">6.</b><span class="mk">(6 Marks)</span>Data warehouses adopt different models. Discuss them.
+<details class="ans"><summary>Show answer</summary><div>
+<p><b>Star schema</b>: one central fact table surrounded by denormalised dimension tables. It is simple and queries are fast.</p>
+<p><b>Snowflake schema</b>: the dimension tables are normalised into sub-dimensions (Product → Category → Department). It saves space but needs more joins.</p>
+<p><b>Fact constellation (galaxy)</b>: several fact tables share common dimension tables (e.g. Sales and Shipping facts both use Time and Product).</p>
+<p>Architecturally: an <b>enterprise warehouse</b> (the whole organisation), a <b>data mart</b> (one department) and a <b>virtual warehouse</b> (views over the operational DBs).</p></div></details></div>
+
+<div class="q"><b class="n">7.</b><span class="mk">(4 Marks)</span>Differentiate between OLTP and data warehousing. / Differentiate between database and data warehouse.
+<details class="ans"><summary>Show answer</summary><div><table><tr><th>OLTP / Database</th><th>Data warehouse</th></tr>
+<tr><td>Supports day-to-day operations</td><td>Supports analysis and decisions</td></tr>
+<tr><td>Current data, updated constantly (volatile)</td><td>Historical data, read-only (non-volatile)</td></tr>
+<tr><td>Normalised; one application</td><td>Denormalised, integrated from many sources</td></tr>
+<tr><td>Simple, short transactions</td><td>Complex queries and aggregations</td></tr>
+<tr><td>Many operational users</td><td>Few analysts and managers</td></tr></table></div></details></div>
+
+<div class="q"><b class="n">8.</b><span class="mk">(6 Marks)</span>Explain the following joins as applied in relational algebra: i. Equijoin ii. Inner join iii. Natural join
+<details class="ans"><summary>Show answer</summary><div>
+<p><b>i. Equijoin</b>: a theta join whose condition uses only "="; both matching columns appear in the result. <code>Emp ⋈ Emp.dno=Dept.dno Dept</code></p>
+<p><b>ii. Inner join</b>: returns only the tuples that have matching values in both relations; non-matching tuples are discarded. <code>SELECT * FROM Emp INNER JOIN Dept ON Emp.dno = Dept.dno;</code></p>
+<p><b>iii. Natural join</b>: an equijoin on <b>all attributes with the same name</b> in both relations, with the duplicate column removed automatically. <code>Emp ⋈ Dept</code> (joins on dno, shows dno once)</p></div></details></div>
+</div>
+
+<p class="tip" style="margin-top:24px">Exam technique: 1 mark ≈ 1 point. When a question says "with the aid of a diagram", the diagram earns marks, so draw it and label every box. When a question says "differentiate", use a two-column table.</p>
+</div></section>
+
+<script>
+{
+const topics=[["Query optimization / processing",100,1],["SQL ↔ relational algebra",100,1],["Indexing",100,1],["Data warehouse & ETL",100,1],["Joins",100,1],["Database security",100,1],["Distributed DBMS",67,0],["3-tier client–server",67,0],["Modern DBMS traits",67,0],["OLTP / OLAP / DW vs DB",67,0],["DB models, OODB",50,0]];
+document.getElementById('bars').innerHTML=topics.map(([t,w,h])=>`<div class="bar"><span>${t}</span><i class="${h?'hot':''}" style="width:${w}%"></i></div>`).join('');
+const btn=document.getElementById('tog');let open=false;
+btn.addEventListener('click',()=>{open=!open;document.querySelectorAll('details.ans').forEach(d=>d.open=open);btn.textContent=open?'Hide all answers':'Show all answers';});
+}
+</script>
+</body>
+</html>
