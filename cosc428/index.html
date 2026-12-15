@@ -5,159 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="COSC 428 Operating Systems Design CAT revision for Chuka University. Cheat sheet, ten mock CATs, model answers and past papers.">
 <title>COSC 428 · Operating Systems Design CAT Pack</title>
-<style>
-:root {
-  color-scheme: light;
-  --ink: #231a33;
-  --muted: #594d66;
-  --paper: #fcf9f3;
-  --surface: #fffdfa;
-  --line: #d8cee5;
-  --lavender: #eee7fa;
-  --accent: #553184;
-  --gold: #ffdc84;
-  --mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
-  --body: "Trebuchet MS", Arial, sans-serif;
-  --display: Georgia, Cambria, serif;
-}
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-padding-top: 80px; }
-body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.6 var(--body); }
-.wrap { width: min(100% - 48px, 1140px); margin-inline: auto; }
-a { color: var(--accent); text-underline-offset: .2em; }
-button { min-height: 44px; font: inherit; cursor: pointer; }
-[hidden] { display: none !important; }
-:focus-visible { outline: 3px solid #9472cc; outline-offset: 3px; }
-.skip { position: absolute; top: 8px; left: 8px; padding: 8px 14px; background: var(--surface); z-index: 3; transform: translateY(-200%); }
-.skip:focus { transform: none; }
-h1, h2, h3 { margin: 0; line-height: 1.1; }
-h1, h2 { font-family: var(--display); font-weight: 700; }
-h1 { font-size: 5rem; letter-spacing: -.065em; max-width: 13ch; }
-h2 { font-size: 3rem; letter-spacing: -.045em; }
-h3 { font-size: 1.28rem; }
-p { margin: .65rem 0; }
-.meta { font: 700 .78rem/1.5 var(--mono); letter-spacing: .055em; }
-.hero { background: var(--ink); color: var(--paper); }
-.hero .wrap { padding-block: clamp(38px, 7vw, 86px); display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(30px, 6vw, 88px); align-items: center; }
-.hero .meta { color: var(--gold); margin: 0 0 16px; }
-.hero .intro { color: var(--lavender); margin: 22px 0; max-width: 48ch; font-size: 1.05rem; }
-.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; }
-.hero-actions a { color: var(--paper); font-weight: 700; }
-.hero-actions .primary { color: var(--ink); background: var(--gold); border-radius: 5px; padding: 11px 17px; text-decoration: none; }
-.sim { margin: 0; padding: clamp(16px, 3vw, 26px); color: var(--ink); background: var(--lavender); border: 1px solid #c8b4e5; border-radius: 12px; }
-.sim figcaption { font: 700 .86rem/1.5 var(--mono); }
-.sim-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; margin: 17px 0 13px; padding: 0; list-style: none; }
-.sim-grid li { grid-column: span 2; display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 5px; border: 1px solid #c8b4e5; background: var(--surface); border-radius: 4px; font: 700 .76rem/1.4 var(--mono); }
-.sim-grid li:nth-child(4), .sim-grid li:nth-child(5) { grid-column: span 3; }
-.sim-grid [aria-current="step"] { background: var(--gold); border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.sim-status { min-height: 3.3em; margin-bottom: 10px; font-size: .92rem; }
-.sim-controls { display: flex; flex-wrap: wrap; gap: 6px; }
-.sim-controls button, .toggle { border: 1px solid var(--line); border-radius: 5px; padding: 6px 11px; background: var(--surface); color: var(--accent); font-weight: 700; }
-.sim-controls button:hover, .toggle:hover { background: var(--lavender); }
-.sim-controls button:disabled { color: var(--muted); cursor: default; opacity: .7; }
-.nav { z-index: 2; position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--line); }
-.nav .wrap { display: flex; align-items: center; gap: 16px; }
-.nav ul { list-style: none; display: flex; flex: 1; gap: 17px; margin: 0; padding: 3px 4px; overflow: auto; scrollbar-width: thin; }
-.nav a { display: grid; align-items: center; min-height: 44px; white-space: nowrap; text-decoration: none; color: var(--ink); font-weight: 700; }
-.nav a:hover { color: var(--accent); text-decoration: underline; }
-section { padding-block: clamp(35px, 6vw, 72px); border-bottom: 1px solid var(--line); }
-h2 + p { max-width: 74ch; color: var(--muted); margin: 10px 0 20px; }
-.topic-index { margin-bottom: 18px; padding: 4px 12px; background: var(--lavender); border-radius: 5px; }
-.topic-index summary { min-height: 44px; padding-block: 9px; font-weight: 700; color: var(--accent); cursor: pointer; }
-.topic-index ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); gap: 5px 16px; margin: 0 0 12px; padding-left: 1.2em; }
-.topic-index li { padding-block: 3px; }
-.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.card, .mock { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; }
-.card { padding: 19px 20px; scroll-margin-top: 8px; }
-.card .meta { margin-top: 8px; color: var(--accent); }
-.card ul, .response ul, .response ol { padding-left: 1.3em; margin-bottom: 0; }
-.card li + li, .response li + li { margin-top: .3em; }
-.mock-jumps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 24px; padding: 0; }
-.mock-jumps a { display: block; height: 100%; background: var(--lavender); border-radius: 5px; padding: 10px 12px; font-weight: 700; text-decoration: none; }
-.mock-jumps a:hover { text-decoration: underline; }
-.mock { max-width: 920px; margin-inline: auto; margin-bottom: 18px; overflow: clip; }
-.mock:last-child { margin-bottom: 0; }
-.mock-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; padding: 17px clamp(15px, 4vw, 26px); background: var(--lavender); }
-.mock-head .meta { margin: 7px 0 0; color: var(--muted); }
-.question { padding: 15px clamp(15px, 4vw, 26px); }
-.question + .question { border-top: 1px solid var(--line); }
-.question-head { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) auto; align-items: baseline; gap: 6px; }
-.question-title { margin: 0; font-size: 1rem; line-height: 1.45; font-weight: 700; }
-.question .marks { white-space: nowrap; font: 700 .76rem/1.45 var(--mono); color: var(--accent); }
-.answer { margin-top: 8px; border-radius: 4px; background: var(--paper); }
-.answer summary { min-height: 44px; padding: 9px 11px; color: var(--accent); font-weight: 700; cursor: pointer; }
-.answer summary .collapse, .answer[open] summary .expand { display: none; }
-.answer[open] summary .collapse { display: inline; }
-.response { padding: 0 12px 12px; }
-.response > :first-child { margin-top: 0; }
-pre { max-width: 100%; overflow: auto; border-radius: 5px; background: var(--ink); color: var(--paper); padding: 12px; font: .86rem/1.5 var(--mono); }
-.table-scroll { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: .93rem; }
-th, td { border: 1px solid var(--line); text-align: left; vertical-align: top; padding: 7px 9px; }
-th { background: var(--lavender); }
-.sources h3 { margin-top: 22px; }
-.sources ul { padding-left: 1.3em; }
-.sources a { overflow-wrap: anywhere; }
-footer a + a { margin-inline-start: 14px; }
-footer { padding: 22px 0; color: var(--muted); }
-@media (max-width: 950px) {
-  h1 { font-size: 3.9rem; }
-}
-@media (max-width: 780px) {
-  .hero .wrap { grid-template-columns: 1fr; }
-  .sim { width: min(100%, 470px); }
-  .mock-jumps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 590px) {
-  h1 { font-size: 3rem; }
-  h2 { font-size: 2.15rem; }
-  .wrap { width: calc(100% - 28px); }
-  .cards { grid-template-columns: 1fr; }
-  .nav .wrap { gap: 7px; }
-  .nav ul { gap: 13px; }
-  .nav .toggle { padding-inline: 7px; font-size: .82rem; }
-  .question-head { grid-template-columns: 1.1em minmax(0, 1fr); }
-  .question .marks { grid-column: 2; }
-}
-@media print {
-  .nav, .hero-actions, .sim, .toggle, .skip, .mock-jumps, .answer summary, footer { display: none !important; }
-  .hero, body, .mock-head, .answer { color: black; background: white; }
-  .hero .wrap { display: block; padding-block: 10mm; }
-  .hero .meta, .hero .intro { color: black; }
-  .wrap { width: 100%; }
-  .mock { break-inside: auto; }
-  .question, .card { break-inside: avoid; }
-}
-:root { --course-bg: var(--surface); --course-current: var(--lavender); }
-
-.course-nav { position: static; background: var(--course-bg); color: var(--ink); border-bottom: 1px solid var(--line); }
-.course-nav .course-links { display: flex; flex-wrap: wrap; gap: 3px 8px; align-items: center; padding-block: 7px; }
-.course-nav a { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0 6px; padding: 7px 10px; min-height: 44px; border: 1px solid transparent; border-radius: 5px; color: var(--ink); text-decoration: none; }
-.course-nav a[aria-current="page"] { background: var(--course-current); border-color: var(--line); }
-.course-nav a:hover { background: var(--course-current); text-decoration: underline; text-underline-offset: .2em; }
-@media print { .course-nav { display: none; } }
-</style>
+<link rel="stylesheet" href="../study.css">
 </head>
-<body id="top">
-<a class="skip" href="#concepts">Skip to study material</a>
+<body id="top" class="systems">
+<a class="skip" href="#main">Skip to study material</a>
 <nav class="course-nav" aria-label="Revision courses">
   <div class="wrap course-links">
-    <a href="../index.html"><strong>COSC 451</strong> Advanced Database Systems</a>
-    <a href="./index.html" aria-current="page"><strong>COSC 428</strong> Operating Systems Design</a>
+    <div class="site-name"><small>Chuka University</small>CAT Revision</div>
+    <div class="course-options">
+      <a href="../index.html"><strong>COSC 451</strong> Advanced Database Systems</a>
+      <a href="./index.html" aria-current="page"><strong>COSC 428</strong> Operating Systems Design</a>
+    </div>
   </div>
 </nav>
 <header class="hero">
   <div class="wrap">
     <div>
-      <p class="meta">CHUKA UNIVERSITY · COSC 428</p>
+      <p class="kicker">COSC 428 / CAT revision</p>
       <h1>Operating Systems Design</h1>
-      <p class="intro">CAT revision pack with a lecture cheat sheet, ten 30-mark mock CATs and model answers you can reveal as you go.</p>
+      <p class="intro">Revise processes, synchronization, memory and file systems with a cheat sheet, ten 30-mark mock CATs and revealable model answers.</p>
       <div class="hero-actions">
-        <a class="primary" href="#concepts">Read the cheat sheet</a>
+        <a class="primary" href="#concepts">Read the cheat sheet <span aria-hidden="true">↓</span></a>
         <a href="#mocks">Pick a mock CAT</a>
       </div>
     </div>
-    <figure class="sim">
+    <figure class="sim preview">
       <figcaption>Trace a process through the five states</figcaption>
       <ol class="sim-grid">
         <li data-state="New" aria-current="step">New</li>
@@ -180,9 +52,9 @@ footer { padding: 22px 0; color: var(--muted); }
     </figure>
   </div>
 </header>
-<nav class="nav" aria-label="Study sections">
+<nav class="study-nav" aria-label="Study sections">
   <div class="wrap">
-    <ul>
+    <ul class="study-links">
       <li><a href="#study-guide">Study guide</a></li>
       <li><a href="#concepts">Cheat sheet</a></li>
       <li><a href="#mocks">Mock CATs</a></li>
@@ -192,7 +64,7 @@ footer { padding: 22px 0; color: var(--muted); }
     <button class="toggle" id="all-answers" type="button" hidden>Show all answers</button>
   </div>
 </nav>
-<main>
+<main id="main" tabindex="-1">
 
 <section id="study-guide">
   <div class="wrap">
