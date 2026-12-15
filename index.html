@@ -56,9 +56,24 @@ details.ans>div{padding:0 14px 12px}
 @media(max-width:800px){header .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.bar{grid-template-columns:7.5em minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+:root { --course-bg: var(--bg); --course-current: var(--card); }
+
+.course-nav { position: static; background: var(--course-bg); color: var(--ink); border-bottom: 1px solid var(--line); }
+.course-nav .course-links { display: flex; flex-wrap: wrap; gap: 3px 8px; align-items: center; padding-block: 7px; }
+.course-nav a { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0 6px; padding: 7px 10px; min-height: 44px; border: 1px solid transparent; border-radius: 5px; color: var(--ink); text-decoration: none; }
+.course-nav a[aria-current="page"] { background: var(--course-current); border-color: var(--line); }
+.course-nav a:hover { background: var(--course-current); text-decoration: underline; text-underline-offset: .2em; }
+@media print { .course-nav { display: none; } }
 </style>
 </head>
 <body>
+
+<nav class="course-nav" aria-label="Revision courses">
+  <div class="wrap course-links">
+    <a href="./index.html" aria-current="page"><strong>COSC 451</strong> Advanced Database Systems</a>
+    <a href="./cosc428/index.html"><strong>COSC 428</strong> Operating Systems Design</a>
+  </div>
+</nav>
 
 <header><div class="wrap">
 <div>
@@ -72,7 +87,7 @@ details.ans>div{padding:0 14px 12px}
 </div>
 </div></header>
 
-<nav><div class="wrap">
+<nav aria-label="Study sections"><div class="wrap">
 <div class="scroll">
 <a href="#concepts">Cheat sheet</a><a href="#cat1">CAT 1 · SQL & processing</a><a href="#cat2">CAT 2 · Indexing</a><a href="#cat3">CAT 3 · Query trees</a><a href="#cat4">CAT 4 · Warehouse</a><a href="#cat5">CAT 5 · Security & DDBMS</a><a href="#cat6">CAT 6 · Models & OODB</a><a href="#extra">Long answers</a>
 </div>

@@ -1,24 +1,20 @@
-# Advance_Database
+# Chuka University CAT revision packs
 
-Revision pack for **COSC 451: Advanced Database Systems** (Chuka University, BSc Computer Science Y4S1).
+Use the course links at the top of either page to switch between the packs.
 
-## Contents
+| Course | Interactive pack | Markdown notes |
+| --- | --- | --- |
+| COSC 451 Advanced Database Systems | [Open COSC 451](https://its-abelle.github.io/Advance_Database/) | [Read the notes](REVISION_NOTES.md) |
+| COSC 428 Operating Systems Design | [Open COSC 428](https://its-abelle.github.io/Advance_Database/cosc428/) | [Read the notes](cosc428/REVISION_NOTES.md) |
 
-| File | What it is |
-|------|------------|
-| `index.html` | Interactive study page: a concept cheat sheet, six mock CATs in exam format with model answers you reveal one at a time, and long-answer questions. Open it in any browser. |
-| `REVISION_NOTES.md` | The same material as plain notes, ordered by how often each topic appears in past papers. |
+## COSC 451 Advanced Database Systems
 
-## Topics covered
+Includes a cheat sheet, six mock CATs with revealable model answers, and long-answer practice. Topics include query optimization, SQL and relational algebra, indexing, data warehousing, security, distributed databases and database models.
 
-- Query processing and optimization (steps, optimizer architecture, query trees, cost-based optimization)
-- SQL and relational algebra (GROUP BY / HAVING, selection, projection, joins, division)
-- Indexing (B+ tree, clustered vs non-clustered, advantages, evaluation factors)
-- Data warehousing (ETL, multidimensional model, star/snowflake schemas, OLAP operations, OLTP vs OLAP)
-- Database security (CIA goals, threats, controls)
-- Distributed databases, three-tier architecture, modern DBMS characteristics
-- Database models (hierarchical, network, relational) and object databases
+## COSC 428 Operating Systems Design
 
-## Usage
+Includes a syllabus guide, 18 concept cards, ten mock CATs with revealable model answers, 15 long-answer exercises and links to Chuka University past papers. Topics include OS structure, processes and threads, synchronization, IPC, memory management, I/O, file systems, multiprocessors and distributed systems, and UNIX/Linux and Windows case studies.
 
-Open `index.html` in a browser. Use **Show all answers** to reveal every answer, or open them one at a time.
+## Open locally
+
+Open [the COSC 451 page](index.html) or [the COSC 428 page](cosc428/index.html) in a browser. Keep the folder layout intact to switch between courses.

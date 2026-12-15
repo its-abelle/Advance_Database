@@ -1,0 +1,1698 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="COSC 428 Operating Systems Design CAT revision for Chuka University. Cheat sheet, ten mock CATs, model answers and past papers.">
+<title>COSC 428 · Operating Systems Design CAT Pack</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #231a33;
+  --muted: #594d66;
+  --paper: #fcf9f3;
+  --surface: #fffdfa;
+  --line: #d8cee5;
+  --lavender: #eee7fa;
+  --accent: #553184;
+  --gold: #ffdc84;
+  --mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+  --body: "Trebuchet MS", Arial, sans-serif;
+  --display: Georgia, Cambria, serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 80px; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.6 var(--body); }
+.wrap { width: min(100% - 48px, 1140px); margin-inline: auto; }
+a { color: var(--accent); text-underline-offset: .2em; }
+button { min-height: 44px; font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #9472cc; outline-offset: 3px; }
+.skip { position: absolute; top: 8px; left: 8px; padding: 8px 14px; background: var(--surface); z-index: 3; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+h1, h2, h3 { margin: 0; line-height: 1.1; }
+h1, h2 { font-family: var(--display); font-weight: 700; }
+h1 { font-size: 5rem; letter-spacing: -.065em; max-width: 13ch; }
+h2 { font-size: 3rem; letter-spacing: -.045em; }
+h3 { font-size: 1.28rem; }
+p { margin: .65rem 0; }
+.meta { font: 700 .78rem/1.5 var(--mono); letter-spacing: .055em; }
+.hero { background: var(--ink); color: var(--paper); }
+.hero .wrap { padding-block: clamp(38px, 7vw, 86px); display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(30px, 6vw, 88px); align-items: center; }
+.hero .meta { color: var(--gold); margin: 0 0 16px; }
+.hero .intro { color: var(--lavender); margin: 22px 0; max-width: 48ch; font-size: 1.05rem; }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; }
+.hero-actions a { color: var(--paper); font-weight: 700; }
+.hero-actions .primary { color: var(--ink); background: var(--gold); border-radius: 5px; padding: 11px 17px; text-decoration: none; }
+.sim { margin: 0; padding: clamp(16px, 3vw, 26px); color: var(--ink); background: var(--lavender); border: 1px solid #c8b4e5; border-radius: 12px; }
+.sim figcaption { font: 700 .86rem/1.5 var(--mono); }
+.sim-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; margin: 17px 0 13px; padding: 0; list-style: none; }
+.sim-grid li { grid-column: span 2; display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 5px; border: 1px solid #c8b4e5; background: var(--surface); border-radius: 4px; font: 700 .76rem/1.4 var(--mono); }
+.sim-grid li:nth-child(4), .sim-grid li:nth-child(5) { grid-column: span 3; }
+.sim-grid [aria-current="step"] { background: var(--gold); border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.sim-status { min-height: 3.3em; margin-bottom: 10px; font-size: .92rem; }
+.sim-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+.sim-controls button, .toggle { border: 1px solid var(--line); border-radius: 5px; padding: 6px 11px; background: var(--surface); color: var(--accent); font-weight: 700; }
+.sim-controls button:hover, .toggle:hover { background: var(--lavender); }
+.sim-controls button:disabled { color: var(--muted); cursor: default; opacity: .7; }
+.nav { z-index: 2; position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 16px; }
+.nav ul { list-style: none; display: flex; flex: 1; gap: 17px; margin: 0; padding: 3px 4px; overflow: auto; scrollbar-width: thin; }
+.nav a { display: grid; align-items: center; min-height: 44px; white-space: nowrap; text-decoration: none; color: var(--ink); font-weight: 700; }
+.nav a:hover { color: var(--accent); text-decoration: underline; }
+section { padding-block: clamp(35px, 6vw, 72px); border-bottom: 1px solid var(--line); }
+h2 + p { max-width: 74ch; color: var(--muted); margin: 10px 0 20px; }
+.topic-index { margin-bottom: 18px; padding: 4px 12px; background: var(--lavender); border-radius: 5px; }
+.topic-index summary { min-height: 44px; padding-block: 9px; font-weight: 700; color: var(--accent); cursor: pointer; }
+.topic-index ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); gap: 5px 16px; margin: 0 0 12px; padding-left: 1.2em; }
+.topic-index li { padding-block: 3px; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.card, .mock { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; }
+.card { padding: 19px 20px; scroll-margin-top: 8px; }
+.card .meta { margin-top: 8px; color: var(--accent); }
+.card ul, .response ul, .response ol { padding-left: 1.3em; margin-bottom: 0; }
+.card li + li, .response li + li { margin-top: .3em; }
+.mock-jumps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 24px; padding: 0; }
+.mock-jumps a { display: block; height: 100%; background: var(--lavender); border-radius: 5px; padding: 10px 12px; font-weight: 700; text-decoration: none; }
+.mock-jumps a:hover { text-decoration: underline; }
+.mock { max-width: 920px; margin-inline: auto; margin-bottom: 18px; overflow: clip; }
+.mock:last-child { margin-bottom: 0; }
+.mock-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; padding: 17px clamp(15px, 4vw, 26px); background: var(--lavender); }
+.mock-head .meta { margin: 7px 0 0; color: var(--muted); }
+.question { padding: 15px clamp(15px, 4vw, 26px); }
+.question + .question { border-top: 1px solid var(--line); }
+.question-head { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) auto; align-items: baseline; gap: 6px; }
+.question-title { margin: 0; font-size: 1rem; line-height: 1.45; font-weight: 700; }
+.question .marks { white-space: nowrap; font: 700 .76rem/1.45 var(--mono); color: var(--accent); }
+.answer { margin-top: 8px; border-radius: 4px; background: var(--paper); }
+.answer summary { min-height: 44px; padding: 9px 11px; color: var(--accent); font-weight: 700; cursor: pointer; }
+.answer summary .collapse, .answer[open] summary .expand { display: none; }
+.answer[open] summary .collapse { display: inline; }
+.response { padding: 0 12px 12px; }
+.response > :first-child { margin-top: 0; }
+pre { max-width: 100%; overflow: auto; border-radius: 5px; background: var(--ink); color: var(--paper); padding: 12px; font: .86rem/1.5 var(--mono); }
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { border: 1px solid var(--line); text-align: left; vertical-align: top; padding: 7px 9px; }
+th { background: var(--lavender); }
+.sources h3 { margin-top: 22px; }
+.sources ul { padding-left: 1.3em; }
+.sources a { overflow-wrap: anywhere; }
+footer a + a { margin-inline-start: 14px; }
+footer { padding: 22px 0; color: var(--muted); }
+@media (max-width: 950px) {
+  h1 { font-size: 3.9rem; }
+}
+@media (max-width: 780px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .sim { width: min(100%, 470px); }
+  .mock-jumps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 590px) {
+  h1 { font-size: 3rem; }
+  h2 { font-size: 2.15rem; }
+  .wrap { width: calc(100% - 28px); }
+  .cards { grid-template-columns: 1fr; }
+  .nav .wrap { gap: 7px; }
+  .nav ul { gap: 13px; }
+  .nav .toggle { padding-inline: 7px; font-size: .82rem; }
+  .question-head { grid-template-columns: 1.1em minmax(0, 1fr); }
+  .question .marks { grid-column: 2; }
+}
+@media print {
+  .nav, .hero-actions, .sim, .toggle, .skip, .mock-jumps, .answer summary, footer { display: none !important; }
+  .hero, body, .mock-head, .answer { color: black; background: white; }
+  .hero .wrap { display: block; padding-block: 10mm; }
+  .hero .meta, .hero .intro { color: black; }
+  .wrap { width: 100%; }
+  .mock { break-inside: auto; }
+  .question, .card { break-inside: avoid; }
+}
+:root { --course-bg: var(--surface); --course-current: var(--lavender); }
+
+.course-nav { position: static; background: var(--course-bg); color: var(--ink); border-bottom: 1px solid var(--line); }
+.course-nav .course-links { display: flex; flex-wrap: wrap; gap: 3px 8px; align-items: center; padding-block: 7px; }
+.course-nav a { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0 6px; padding: 7px 10px; min-height: 44px; border: 1px solid transparent; border-radius: 5px; color: var(--ink); text-decoration: none; }
+.course-nav a[aria-current="page"] { background: var(--course-current); border-color: var(--line); }
+.course-nav a:hover { background: var(--course-current); text-decoration: underline; text-underline-offset: .2em; }
+@media print { .course-nav { display: none; } }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#concepts">Skip to study material</a>
+<nav class="course-nav" aria-label="Revision courses">
+  <div class="wrap course-links">
+    <a href="../index.html"><strong>COSC 451</strong> Advanced Database Systems</a>
+    <a href="./index.html" aria-current="page"><strong>COSC 428</strong> Operating Systems Design</a>
+  </div>
+</nav>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="meta">CHUKA UNIVERSITY · COSC 428</p>
+      <h1>Operating Systems Design</h1>
+      <p class="intro">CAT revision pack with a lecture cheat sheet, ten 30-mark mock CATs and model answers you can reveal as you go.</p>
+      <div class="hero-actions">
+        <a class="primary" href="#concepts">Read the cheat sheet</a>
+        <a href="#mocks">Pick a mock CAT</a>
+      </div>
+    </div>
+    <figure class="sim">
+      <figcaption>Trace a process through the five states</figcaption>
+      <ol class="sim-grid">
+        <li data-state="New" aria-current="step">New</li>
+        <li data-state="Ready">Ready</li>
+        <li data-state="Running">Running</li>
+        <li data-state="Waiting">Waiting</li>
+        <li data-state="Terminated">Terminated</li>
+      </ol>
+      <p class="sim-status" id="sim-status" role="status">New · The OS is creating the process. Admit it to the ready queue.</p>
+      <div class="sim-controls" hidden>
+        <button type="button" data-event="Admit">Admit</button>
+        <button type="button" data-event="Dispatch">Dispatch</button>
+        <button type="button" data-event="Time slice ends">Time slice ends</button>
+        <button type="button" data-event="Request I/O">Request I/O</button>
+        <button type="button" data-event="I/O completes">I/O completes</button>
+        <button type="button" data-event="Exit">Exit</button>
+        <button type="button" id="sim-reset">Reset</button>
+      </div>
+      <noscript><p><a href="#processes">Read the process state transitions</a>.</p></noscript>
+    </figure>
+  </div>
+</header>
+<nav class="nav" aria-label="Study sections">
+  <div class="wrap">
+    <ul>
+      <li><a href="#study-guide">Study guide</a></li>
+      <li><a href="#concepts">Cheat sheet</a></li>
+      <li><a href="#mocks">Mock CATs</a></li>
+      <li><a href="#long-answers">Long answers</a></li>
+      <li><a href="#sources">Past papers</a></li>
+    </ul>
+    <button class="toggle" id="all-answers" type="button" hidden>Show all answers</button>
+  </div>
+</nav>
+<main>
+
+<section id="study-guide">
+  <div class="wrap">
+    <h2>Study guide</h2>
+    <p>If your CAT covers the supplied lecture sequence, start with Mocks 1–4. For full-unit revision, work through Mocks 5–10 and use the long answers to practise diagrams and explanations. Each mock is 30 marks with a suggested time of 35 minutes. Confirm the assessed units and format with your lecturer.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Course outline</th>
+<th>Where to practise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OS concepts, structures, system calls and hardware interface</td>
+<td>Mocks 1–2 and long answers A, I</td>
+</tr>
+<tr>
+<td>Processes, threads and scheduling</td>
+<td>Mocks 2, 4, 5 and 7 and long answers A, C, I</td>
+</tr>
+<tr>
+<td>Synchronization, classical IPC, pipes, sockets and RPC</td>
+<td>Mocks 3, 4, 7 and 10 and long answers B, E, J</td>
+</tr>
+<tr>
+<td>Memory, virtual memory, replacement and segmentation</td>
+<td>Mocks 5 and 8 and long answers D, K</td>
+</tr>
+<tr>
+<td>I/O, disk scheduling, clocks and power</td>
+<td>Mocks 6 and 9 and long answers F, I</td>
+</tr>
+<tr>
+<td>File-system implementation and examples</td>
+<td>Mocks 6 and 9 and long answers H, L</td>
+</tr>
+<tr>
+<td>Multitasking kernel initialization, services, queues and interrupts</td>
+<td>Mocks 6 and 10 and long answer I</td>
+</tr>
+<tr>
+<td>Shared-memory multiprocessing, clusters and distributed algorithms</td>
+<td>Mocks 6 and 10 and long answers G, M</td>
+</tr>
+<tr>
+<td>UNIX/Linux and Windows process, memory, I/O and security case studies</td>
+<td>Mocks 2 and 10 and long answers N, O</td>
+</tr>
+</tbody>
+</table></div>
+  </div>
+</section>
+<section id="concepts">
+  <div class="wrap">
+    <h2>Cheat sheet</h2>
+    <p>Start with system calls, process states, threads and IPC. Each card points to the lectures and practice that cover it.</p>
+    <details class="topic-index">
+      <summary>Jump to a topic</summary>
+      <ul><li><a href="#system-calls">OS services and system calls</a></li><li><a href="#os-structures">OS structures and system types</a></li><li><a href="#processes">Processes, images and PCBs</a></li><li><a href="#scheduling">Scheduling and UNIX process calls</a></li><li><a href="#ipc">IPC and synchronization</a></li><li><a href="#pipes">UNIX pipes and redirection</a></li><li><a href="#rpc">Sockets, RPC and RMI</a></li><li><a href="#threads">Threads and Java coordination</a></li><li><a href="#memory">Memory, paging and replacement</a></li><li><a href="#io">I/O, files and kernel design</a></li><li><a href="#hardware">Hardware, boot and protection</a></li><li><a href="#synchronization">Scheduling policies and classical synchronization</a></li><li><a href="#virtual-memory">Virtual memory implementation</a></li><li><a href="#clocks-disks">Clocks, disks and power management</a></li><li><a href="#file-systems">File system implementation and reliability</a></li><li><a href="#kernel-design">Multitasking kernel design case study</a></li><li><a href="#distributed">Multiprocessor and distributed OS design</a></li><li><a href="#case-studies">UNIX/Linux and Windows case studies</a></li></ul>
+    </details>
+    <div class="cards"><article class="card" id="system-calls"><h3>OS services and system calls</h3><p class="meta">Lectures 1–3 · Mocks 1 and 2</p><ul>
+<li>The OS abstracts hardware and manages CPU time, memory, storage and devices. Typical design goals include usability, efficiency, protection and the ability to evolve.</li>
+<li>A <strong>system call</strong> is a controlled request for a kernel service. An <strong>API</strong> is the interface a programmer calls, such as POSIX or Java’s standard library. A <strong>protocol</strong> specifies how endpoints format and exchange messages.</li>
+<li>Typical syscall path: user code → library wrapper → syscall instruction → kernel validates arguments and dispatches the handler → return to user mode. Examples include process control, file/device management, information maintenance and communication.</li>
+<li>A <strong>mode switch</strong> changes privilege. A <strong>context switch</strong> saves one execution context and restores another. A quick syscall can return to the same thread.</li>
+<li>A <strong>hardware interrupt</strong> is asynchronous, such as I/O completion. An <strong>exception</strong> is tied to the current instruction, such as divide-by-zero or a page fault. A syscall is intentional synchronous kernel entry.</li>
+<li>A <strong>runtime environment</strong> supports a running program, such as a JVM or CPython. Services can include loading code, managing memory, supplying libraries and handling exceptions.</li>
+</ul></article><article class="card" id="os-structures"><h3>OS structures and system types</h3><p class="meta">Lectures 1, 3 and 4 · Mocks 1 and 6</p><ul>
+<li><strong>Monolithic:</strong> core services share kernel space. Direct calls are efficient, but a bad privileged component can compromise the kernel.</li>
+<li><strong>Layered:</strong> each layer exposes services to layers above and relies on those below. Boundaries help testing, while awkward dependencies and additional layers can increase overhead.</li>
+<li><strong>Microkernel:</strong> a small kernel handles essentials such as scheduling, low-level memory management and IPC. User-space services improve isolation and add IPC overhead.</li>
+<li><strong>Loadable modules</strong> extend a running kernel through defined interfaces and generally retain kernel privileges. <strong>Hybrid</strong> systems combine multiple approaches.</li>
+<li><strong>Multiprogramming</strong> keeps jobs available while others wait. <strong>Time-sharing</strong> uses preemption for interactive responsiveness. <strong>Real-time</strong> systems aim to meet timing deadlines.</li>
+<li><strong>SMP:</strong> peer processors share memory under one OS. <strong>Asymmetric multiprocessing:</strong> processors have different roles, often with a controlling processor. <strong>Cluster:</strong> networked machines have separate memories and coordinate for availability or throughput.</li>
+<li>A <strong>network OS</strong> exposes services on distinct machines. A <strong>distributed OS</strong> typically aims to present resources across machines as one system.</li>
+</ul></article><article class="card" id="processes"><h3>Processes, images and PCBs</h3><p class="meta">Lectures 4–5 · Mock 2</p><ul>
+<li>A <strong>program</strong> is executable code. A <strong>process</strong> is a running instance with execution state and allocated resources.</li>
+<li>A <strong>process image</strong> includes code, data/heap, stacks and associated control information. Code holds instructions, globals live in data, the heap holds dynamic allocations and stacks hold call frames.</li>
+<li>A <strong>process control block (PCB)</strong> stores identity (PID and parent), CPU state (program counter, registers and stack pointer) and control information (state, priority, mappings, files and accounting).</li>
+<li><strong>New → Ready:</strong> admission. <strong>Ready → Running:</strong> dispatch. <strong>Running → Ready:</strong> preemption. <strong>Running → Waiting:</strong> block for an event. <strong>Waiting → Ready:</strong> event completes. <strong>Running → Terminated:</strong> exit.</li>
+<li>A blocked process becomes ready when its event completes. It runs after the scheduler dispatches it.</li>
+</ul></article><article class="card" id="scheduling"><h3>Scheduling and UNIX process calls</h3><p class="meta">Lectures 5–6 · Mocks 2 and 5</p><ul>
+<li><strong>Long-term:</strong> admits jobs and controls the degree of multiprogramming. <strong>Medium-term:</strong> suspends and resumes processes, often to relieve memory pressure. <strong>Short-term:</strong> frequently selects the next ready task. The <strong>dispatcher</strong> transfers CPU control.</li>
+<li><strong>FCFS:</strong> oldest ready job first. <strong>SJF:</strong> shortest available burst first. <strong>SRTF/SRTN:</strong> preemptive SJF based on the remaining burst. <strong>Round robin:</strong> each ready job gets up to one quantum before rotating.</li>
+<li><strong>Turnaround = completion − arrival.</strong> In a CPU-only exercise, <strong>waiting = turnaround − burst</strong>. <strong>Response = first dispatch − arrival</strong>.</li>
+<li><strong>fork()</strong> creates a child. It returns 0 in the child, the child's PID in the parent and −1 in the caller on failure. Parent and child have separate address spaces, commonly implemented using copy-on-write.</li>
+<li>A successful <strong>exec()</strong> replaces the current process image and preserves its PID. <strong>wait()/waitpid()</strong> collect child status. A <strong>zombie</strong> has exited and awaits collection. An <strong>orphan</strong> is still alive after its parent exits and is adopted by an appropriate system process.</li>
+</ul></article><article class="card" id="ipc"><h3>IPC and synchronization</h3><p class="meta">Lecture 7 and additional notes · Mocks 3 and 4</p><ul>
+<li>IPC enables data sharing and coordination. <strong>Shared memory</strong> maps a common region with explicit synchronization for shared updates. <strong>Message passing</strong> uses send/receive through names, ports or mailboxes.</li>
+<li>A blocking receive waits for data. A nonblocking receive returns immediately. Buffer capacity can be zero (rendezvous), bounded or modeled as unbounded.</li>
+<li>A <strong>race</strong> occurs when a result depends on unsynchronized timing. A <strong>critical section</strong> accesses shared state. Its usual correctness requirements are mutual exclusion, progress and bounded waiting.</li>
+<li>A <strong>mutex</strong> protects a critical section and generally has an owner. A <strong>counting semaphore</strong> tracks available units. A <strong>signal</strong> typically notifies a process or thread of an event.</li>
+<li>Bounded buffer with capacity N: set empty=N, full=0, mutex=1. Producer waits on empty, locks, inserts, unlocks, signals full. Consumer waits on full, locks, removes, unlocks, signals empty.</li>
+<li><strong>Deadlock:</strong> participants are stuck waiting on each other. <strong>Livelock:</strong> participants keep reacting without progress. <strong>Starvation:</strong> one participant is repeatedly denied while others proceed. Deadlock requires mutual exclusion, hold and wait, no preemption and circular wait.</li>
+</ul></article><article class="card" id="pipes"><h3>UNIX pipes and redirection</h3><p class="meta">Lecture 8 · Mock 3</p><ul>
+<li>An unnamed UNIX pipe is normally a one-way byte stream. <strong>pipe(fd)</strong> creates <strong>fd[0]</strong> for reading and <strong>fd[1]</strong> for writing. Create it before <strong>fork()</strong> so children inherit the descriptors.</li>
+<li>A shell pipeline connects the producer’s stdout (1) to the write end with <strong>dup2(fd[1], 1)</strong> and the consumer’s stdin (0) to the read end with <strong>dup2(fd[0], 0)</strong>.</li>
+<li>Close copied descriptors after redirection, including the parent’s unused copies. A reader sees EOF after all write descriptors close and buffered data is drained.</li>
+<li>A pipe streams transient data without seeking. A regular file stores persistent bytes and generally supports seeking. A <strong>FIFO</strong> is a named pipe that unrelated processes can open.</li>
+</ul></article><article class="card" id="rpc"><h3>Sockets, RPC and RMI</h3><p class="meta">Lecture 9 and socket notes · Mock 4</p><ul>
+<li>An internet socket is a communication endpoint, typically described by protocol, IP address and port. IP addresses route to hosts or interfaces. Ports identify transport endpoints on those hosts.</li>
+<li>TCP server: socket → bind → listen → accept → exchange → close. TCP client: socket → connect → exchange → close. The accepted connection has its own socket. The listener can accept more clients.</li>
+<li><strong>TCP:</strong> connection-oriented, reliable ordered byte stream. <strong>UDP:</strong> datagrams preserve boundaries, with no built-in guarantee of delivery, order or duplicate suppression.</li>
+<li><strong>RPC:</strong> the client stub marshals arguments and sends a request naming the procedure. The server stub unmarshals, invokes the procedure and marshals the result. The client stub unmarshals and returns it.</li>
+<li><strong>Java RMI</strong> invokes methods on remote objects. A remote call can time out after execution. Retrying a non-idempotent operation may repeat its effect unless the protocol handles duplicates.</li>
+</ul></article><article class="card" id="threads"><h3>Threads and Java coordination</h3><p class="meta">Lectures 10–11 · Mock 4</p><ul>
+<li>A <strong>thread</strong> has its own ID, program counter, registers and stack. Threads in a process share code, heap, globals and open files.</li>
+<li>Benefits include responsiveness, resource sharing, cheaper creation/switching in many implementations and parallelism on multiple cores.</li>
+<li><strong>Many-to-one:</strong> a set of user threads shares a kernel thread, so a blocking syscall can block all and multicore parallelism is unavailable for that set. <strong>One-to-one:</strong> the kernel schedules each mapped thread, allowing parallelism with more kernel overhead. <strong>Many-to-many:</strong> a runtime maps many user threads onto a set of kernel threads.</li>
+<li>Thread pools reuse workers. Deferred cancellation lets a thread reach a safe cancellation point. Pthreads is a POSIX API and does not dictate a single thread mapping.</li>
+<li>In Java, <strong>synchronized</strong> acquires a monitor. <strong>wait()</strong> releases that monitor while waiting and reacquires it before returning. <strong>notifyAll()</strong> wakes waiters, which recheck the condition in a loop. <strong>Thread.sleep()</strong> pauses without releasing held monitors. Thread priorities are scheduling hints.</li>
+</ul></article><article class="card" id="memory"><h3>Memory, paging and replacement</h3><p class="meta">Course outline and additional notes · Mock 5</p><ul>
+<li>A memory manager tracks allocations, assigns and frees memory, translates addresses, enforces protection and supports sharing or paging.</li>
+<li>Fixed partitions can waste space inside a partition (<strong>internal fragmentation</strong>). Variable partitions leave holes between allocations (<strong>external fragmentation</strong>). First fit picks the first usable hole, next fit resumes from the last search position, best fit picks the smallest usable hole and worst fit picks the largest.</li>
+<li>Paging maps equal-size virtual <strong>pages</strong> to physical <strong>frames</strong>. The page table maps page numbers. The offset is unchanged. A TLB caches recent translations.</li>
+<li>In demand paging, a valid access to a nonresident page faults. The OS obtains a frame, loads or initializes the page, updates mappings and restarts the access. An illegal access triggers protection handling.</li>
+<li><strong>FIFO</strong> evicts the oldest loaded page. <strong>LRU</strong> evicts the least recently used. <strong>Optimal</strong> evicts the page needed farthest in the future. <strong>Thrashing</strong> happens when active working sets exceed available frames and faults dominate.</li>
+<li><strong>Segmentation</strong> divides addresses into logical variable-length units with base and limit. Fast, small storage sits near the CPU (registers and cache). RAM and secondary storage provide increasing capacity at higher latency.</li>
+</ul></article><article class="card" id="io"><h3>I/O, files and kernel design</h3><p class="meta">Course outline and additional notes · Mock 6</p><ul>
+<li><strong>Programmed I/O:</strong> CPU polls and moves data. <strong>Interrupt-driven I/O:</strong> CPU can run other work until the controller signals an event. <strong>DMA:</strong> the driver sets up a device-to-memory or memory-to-device transfer and receives completion notification.</li>
+<li>A <strong>driver</strong> translates OS requests into device operations. A <strong>controller</strong> is hardware that operates the device. <strong>Buffering</strong> absorbs speed differences. <strong>Caching</strong> retains a reusable copy. <strong>Spooling</strong> queues work for an exclusive device.</li>
+<li>Disk scheduling: <strong>FCFS</strong> uses arrival order, <strong>SSTF</strong> picks the closest request, <strong>SCAN</strong> sweeps in both directions and <strong>C-SCAN</strong> services requests in one direction per sweep.</li>
+<li>A file system names and organizes files, controls access, maps files to blocks and manages free space. Contiguous allocation is quick for sequential and random access but complicates growth. Linked allocation grows easily but slows random access.</li>
+<li>A multitasking kernel needs task records, a ready queue, a scheduler/dispatcher, blocking queues, system calls, synchronization and interrupt handlers. Boot initializes memory, interrupt vectors, timer and queues before enabling scheduling.</li>
+<li>Defensive access control checks privileges at the kernel boundary and isolates services and address spaces. File permissions and page protections constrain what each process can access.</li>
+</ul></article><article class="card" id="hardware"><h3>Hardware, boot and protection</h3><p class="meta">Lectures 1–4 and outline · Mocks 1, 7 and 10</p><ul>
+<li>In a stored-program system, memory holds instructions and data. The CPU fetches instructions using the program counter, decodes and executes them. Interconnects move data and control signals between CPU, memory and devices.</li>
+<li>A controller exposes registers or buffers. With <strong>memory-mapped I/O</strong>, addresses in a reserved range refer to device registers. The driver uses appropriate access routines and ordering rules.</li>
+<li>Firmware starts a boot path that loads the kernel. The kernel initializes memory management, interrupt handling and devices, then brings up scheduling and starts initial user-space services.</li>
+<li>An <strong>interrupt vector</strong> selects a handler. The handler acknowledges the interrupt and handles urgent work, deferring longer work when appropriate. A <strong>timer interrupt</strong> lets the kernel regain control and track time.</li>
+<li>Syscall arguments can be passed in registers, via memory referenced by a pointer, or by other ABI rules. Common error reporting includes a documented return value plus errno in POSIX wrappers, or language-level exceptions.</li>
+<li><strong>Mechanism</strong> provides a capability, for example a timer that can preempt a thread. <strong>Policy</strong> chooses how to use it, for example a round-robin time quantum.</li>
+<li>A CPU may report a protection exception on a forbidden memory access, while an arithmetic exception can result from integer division by zero. The kernel chooses the response.</li>
+</ul></article><article class="card" id="synchronization"><h3>Scheduling policies and classical synchronization</h3><p class="meta">Lectures 5, 7 and 10–11, plus outline · Mocks 2, 3 and 7</p><ul>
+<li>Preemptive scheduling can interrupt a running task. Non-preemptive scheduling waits for it to yield, block or finish. Evaluate policies with throughput, utilization, latency, fairness and deadline misses as appropriate.</li>
+<li><strong>Priority scheduling</strong> favors high-priority work. <strong>Aging</strong> raises the effective priority of long-waiting jobs. <strong>Multilevel feedback queues</strong> adapt a job’s priority based on its behavior. Very short round-robin quanta raise switching overhead.</li>
+<li><strong>Priority inversion:</strong> a high-priority task waits on a lock held by a lower-priority task. With <strong>priority inheritance</strong>, the lock holder temporarily inherits the waiting task’s priority.</li>
+<li>A <strong>spinlock</strong> polls and can make sense for short waits on multicore systems. A sleeping lock gives the CPU to another task. Atomic primitives such as test-and-set or compare-and-swap can implement locking, with appropriate memory ordering.</li>
+<li><strong>Readers–writers:</strong> allow concurrent readers and exclusive writers, with a fairness policy to prevent starvation. <strong>Dining philosophers:</strong> acquiring forks in a global order breaks circular wait. <strong>Producer–consumer:</strong> coordinate data availability and buffer capacity.</li>
+<li>Deadlock <strong>prevention</strong> breaks a necessary condition. <strong>Avoidance</strong> admits allocations only if a safe completion sequence remains. <strong>Detection and recovery</strong> identify a deadlock then reclaim resources or terminate selected work. A cycle in a wait-for graph indicates deadlock when each resource type has one instance.</li>
+</ul></article><article class="card" id="virtual-memory"><h3>Virtual memory implementation</h3><p class="meta">Outline and additional notes, chapters 12–14 · Mocks 5 and 8</p><ul>
+<li>The memory hierarchy balances capacity, cost and latency. Read addresses are translated by the <strong>MMU</strong>, using a TLB hit or a page-table lookup. A <strong>TLB miss</strong> can be resolved with a valid resident mapping. A page fault requires kernel handling.</li>
+<li>Typical page-table entry fields include a frame reference, presence and protection flags, and accessed/dirty state. Multilevel tables allocate lower levels only where needed. Larger pages improve TLB reach but can waste memory and increase fault cost.</li>
+<li><strong>Local replacement</strong> chooses from a task’s frames. <strong>Global replacement</strong> can choose across tasks. Dirty victims may require write-back. Clean file-backed data can often be reloaded from its source.</li>
+<li><strong>Clock/second chance</strong> clears a set reference bit and moves on, evicting the first eligible frame with a clear bit. <strong>NRU</strong> groups pages by accessed and dirty status. FIFO can exhibit <strong>Belady’s anomaly</strong>, where extra frames cause more faults.</li>
+<li>A <strong>working set</strong> estimates the pages recently needed. When active working sets exceed RAM, reducing multiprogramming or reallocating frames can curb thrashing.</li>
+<li>For a valid segment offset, physical address = segment base + offset. A limit check rejects offsets outside the segment. Paging offers fixed-size placement and segmentation exposes logical regions. Some architectures combine both ideas.</li>
+<li><strong>Copy-on-write</strong> shares a readable page until a write requires a private copy. <strong>Memory-mapped files</strong> associate file data with an address-space region. Both reuse page-table protection and fault-handling mechanisms.</li>
+</ul></article><article class="card" id="clocks-disks"><h3>Clocks, disks and power management</h3><p class="meta">Outline and additional notes, chapters 7–10 · Mocks 6 and 9</p><ul>
+<li>The hardware clock supplies a time reference. OS timers support preemption, accounting, timeouts and timed wake-ups. A <strong>monotonic clock</strong> is suitable for elapsed time. A <strong>wall clock</strong> represents calendar time and may be adjusted.</li>
+<li>For HDDs, access time includes seek, rotational delay and transfer. <strong>SCAN</strong> moves toward an end of the disk before reversing. <strong>LOOK</strong> reverses at the last pending request in that direction. <strong>C-SCAN/C-LOOK</strong> service in one direction, then return to the opposite side.</li>
+<li>SSDs remove mechanical seek and rotational delay. Queueing, request merging where appropriate, device parallelism and write amplification remain relevant.</li>
+<li><strong>Idle states</strong> save energy when a CPU has no work. <strong>Dynamic voltage and frequency scaling</strong> trades performance against power while processing. Deeper sleep states typically cost more to enter or exit.</li>
+<li>The I/O subsystem can use buffering, interrupts and DMA together. Clock- or device-triggered events can wake a sleeping processor. Power policy should account for deadlines, wake-up latency and device compatibility.</li>
+<li>In a disk problem, state the movement direction, end cylinders and whether return movement is counted. Compute travel as the sum of absolute cylinder differences.</li>
+</ul></article><article class="card" id="file-systems"><h3>File system implementation and reliability</h3><p class="meta">Outline and additional notes, chapters 15–17 · Mocks 6 and 9</p><ul>
+<li>UNIX-style directories map names to <strong>inode identifiers</strong>. An inode stores metadata and references to file data blocks. An open file description tracks state such as the current offset. A descriptor is the process-facing handle.</li>
+<li>Contiguous allocation can be generalized to <strong>extents</strong>. Linked allocation favors growth. <strong>Indexed allocation</strong> stores block references in a separate structure and supports direct access at the cost of index storage.</li>
+<li>A <strong>hard link</strong> is another directory entry for the same file object. A <strong>symbolic link</strong> holds a path that is resolved when used and can dangle. An object can persist via an open handle after its final name is removed.</li>
+<li>Track free space with a bitmap or free list. Caching speeds reads and delays writes. Delayed writes need explicit synchronization when an application requires durable storage.</li>
+<li>A <strong>journal</strong> records updates for recovery after a crash. Metadata journaling protects metadata consistency, with file data durability depending on the write policy and synchronization. Backups address separate failure cases such as deletion or media loss.</li>
+<li>Linux’s <strong>VFS</strong> provides a common interface across file systems. ext4 is a Linux example. NTFS is a Windows example. Many on-disk designs combine indexing, groups or extents with metadata recovery.</li>
+</ul></article><article class="card" id="kernel-design"><h3>Multitasking kernel design case study</h3><p class="meta">Outline and additional notes · Mocks 6 and 10</p><ul>
+<li>Start with a task table, identifier allocation, a free list, runnable tasks on a ready list, and event-specific wait queues. State changes and queue updates must agree so a ready task is scheduled once and a blocked task cannot run early.</li>
+<li>Specify services and contracts before implementation: create, yield, exit, sleep/wake, send/receive and basic resource management. Document arguments, return values, permitted contexts and whether the caller can block.</li>
+<li>Startup initializes stacks, memory maps, trap vectors, timers, queues and an idle task before enabling preemption. The dispatcher saves/restores context and installs any required address-space state.</li>
+<li>For a blocking receive, check the mailbox and register the wait under the same synchronization used by the sender. This prevents a wake-up from arriving between the empty check and the receiver going to sleep.</li>
+<li>Interrupt handlers should finish time-critical work quickly. A handler can publish completion and make a task ready. The scheduler chooses when to dispatch it under the kernel’s scheduling rules.</li>
+<li>On a single CPU, disabling relevant interrupts briefly can protect state shared with its handler. On a multicore system, synchronizing access across CPUs still requires an appropriate lock or other interprocessor mechanism.</li>
+</ul></article><article class="card" id="distributed"><h3>Multiprocessor and distributed OS design</h3><p class="meta">Lectures 1 and 9, plus outline · Mocks 6 and 10</p><ul>
+<li><strong>UMA</strong> models roughly uniform memory access within a shared-memory machine. In <strong>NUMA</strong>, access is usually faster to memory local to a CPU’s node. Schedulers balance load while trying to preserve cache and memory locality.</li>
+<li>Shared buses are simple but can become bottlenecks. Crossbars support multiple concurrent paths at higher cost. Multistage networks provide a compromise. Shared-memory designs need cache coherence and correct synchronization.</li>
+<li><strong>SMP</strong> schedules work on peer CPUs. A <strong>cluster</strong> uses networked nodes with separate memory. Parallelism improves potential throughput, while contention, lock overhead and serial work limit speedup.</li>
+<li>A distributed OS may provide access, location, migration or replication transparency. Messages have variable latency. A network partition can create a split view, and a remote timeout alone cannot establish whether a node or operation failed.</li>
+<li><strong>Lamport logical clocks</strong> increment before local/send events. On receiving a timestamp t, set the local clock to max(local, t) + 1. If A causally precedes B, its timestamp is lower. Equal or ordered clock values by themselves establish no causal relation.</li>
+<li><strong>Leader election</strong> chooses a coordinator after membership changes or suspected failure. Algorithms depend on timing and failure assumptions. If quorum-based replicas make decisions using a majority, two such quorums overlap. Consensus still requires a protocol beyond the quorum arithmetic.</li>
+</ul></article><article class="card" id="case-studies"><h3>UNIX/Linux and Windows case studies</h3><p class="meta">Outline and additional notes, chapters 18–21 · Mock 10</p><div class="table-scroll" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>UNIX/Linux example</th>
+<th>Windows example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process creation</td>
+<td>A shell may use fork followed by exec and collect status with wait.</td>
+<td>CreateProcess creates a process and its initial thread. The kernel schedules threads.</td>
+</tr>
+<tr>
+<td>Virtual memory</td>
+<td>Per-process mappings, demand paging and copy-on-write on fork.</td>
+<td>Per-process virtual address spaces, working sets and mapped files.</td>
+</tr>
+<tr>
+<td>I/O</td>
+<td>File descriptors and the VFS provide common interfaces across file systems and many devices.</td>
+<td>The I/O manager routes requests through drivers, commonly using I/O request packets (IRPs).</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>User/group identities, permission bits, ACLs where supported and process isolation.</td>
+<td>Access tokens represent user/group identities and privileges. Security descriptors and ACLs control access to objects.</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Authentication</strong> establishes identity. <strong>Authorization</strong> checks whether that identity may perform an operation. <strong>Auditing</strong> records security-relevant actions.</li>
+<li>Defensive controls include least privilege, separation of user and kernel modes, memory permissions, isolation, signed software where appropriate, and verification of untrusted inputs at OS boundaries.</li>
+</ul></article></div>
+  </div>
+</section>
+<section id="mocks">
+  <div class="wrap">
+    <h2>Mock CATs</h2>
+    <p>Try all five questions in 35 minutes before opening the answers. Mocks 1–4 follow the supplied lectures. Mocks 5–10 work through the rest of the syllabus and additional past-paper topics. The lecturer’s CAT coverage and format have yet to be confirmed.</p>
+    <ul class="mock-jumps"><li><a href="#cat-1">Mock 1 · OS design and system calls</a></li><li><a href="#cat-2">Mock 2 · Processes and UNIX calls</a></li><li><a href="#cat-3">Mock 3 · IPC, pipes and synchronization</a></li><li><a href="#cat-4">Mock 4 · Threads, sockets and RPC</a></li><li><a href="#cat-5">Mock 5 · Scheduling and memory</a></li><li><a href="#cat-6">Mock 6 · I/O, files and kernel design</a></li><li><a href="#cat-7">Mock 7 · CPU scheduling and classical synchronization</a></li><li><a href="#cat-8">Mock 8 · Virtual memory and page-table implementation</a></li><li><a href="#cat-9">Mock 9 · File systems, disks, clocks and power</a></li><li><a href="#cat-10">Mock 10 · Kernel, distributed systems and case studies</a></li></ul>
+
+<article class="mock" id="cat-1">
+  <header class="mock-head">
+    <div><h3>Mock 1 · OS design and system calls</h3><p class="meta">Lectures 1–4 · 35 minutes · 30 marks</p></div>
+    <button class="toggle" data-mock-answers type="button" hidden>Show mock answers</button>
+  </header>
+
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">1.</span>
+    <h4 class="question-title">Define a system call, an API and a communication protocol. Give one example of each.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><ol>
+<li>A <strong>system call</strong> enters the kernel through a controlled interface to request a service, such as reading from a file descriptor.</li>
+<li>An <strong>API</strong> specifies functions, types or conventions exposed to programmers, such as the POSIX API.</li>
+<li>A <strong>protocol</strong> specifies message formats and rules between communicating parties, such as HTTP request and response rules.</li>
+</ol>
+<p>Award 1 mark for each definition and 1 for each example.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">2.</span>
+    <h4 class="question-title">Trace a successful user-mode read request through a kernel and back.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><ol>
+<li>The application invokes a wrapper and supplies its descriptor, buffer and count.</li>
+<li>The wrapper arranges the syscall number and arguments according to the ABI.</li>
+<li>A syscall instruction enters privileged mode and transfers execution to the kernel entry point.</li>
+<li>The kernel dispatches the handler and validates the descriptor, permissions and destination buffer.</li>
+<li>The handler obtains bytes and provides the result, possibly after blocking for I/O.</li>
+<li>The kernel restores the user execution state and returns the byte count to the caller in user mode.</li>
+</ol></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">3.</span>
+    <h4 class="question-title">Compare monolithic, layered and microkernel organization. Give one design trade-off per approach.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><ul>
+<li><strong>Monolithic:</strong> many core services, including drivers, run in one kernel address space. Direct calls are fast, while a driver fault can affect the whole kernel.</li>
+<li><strong>Layered:</strong> well-defined levels depend on services below them. Easier testing comes with interface and ordering constraints.</li>
+<li><strong>Microkernel:</strong> scheduling, low-level memory and IPC stay in a small kernel, while many other services run in user space. Fault isolation improves, with extra message and switching costs.</li>
+</ul>
+<p>Award 2 marks per approach.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">4.</span>
+    <h4 class="question-title">Distinguish an interrupt, an exception and a context switch using an example for each.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><ul>
+<li>A hardware interrupt is asynchronous to the executing instruction. A storage controller can interrupt when a request finishes.</li>
+<li>An exception is caused synchronously by executing an instruction. An integer divide-by-zero is an example.</li>
+<li>A context switch saves a running task’s CPU state and restores another’s. A timer interrupt may cause the scheduler to replace a task whose quantum expired.</li>
+</ul>
+<p>Award 2 marks per distinction with example.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">5.</span>
+    <h4 class="question-title">Give four OS design goals and two services provided by a language runtime.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p><strong>Goals:</strong> convenience through hardware abstractions, efficiency through resource utilization, protection through isolation and access rules, and maintainability through clear interfaces. <strong>Runtime services:</strong> code loading and exception handling. Managed memory or standard libraries are other reasonable runtime examples.</p></div>
+  </details>
+</div>
+</article>
+<article class="mock" id="cat-2">
+  <header class="mock-head">
+    <div><h3>Mock 2 · Processes and UNIX calls</h3><p class="meta">Lectures 4–6 · 35 minutes · 30 marks</p></div>
+    <button class="toggle" data-mock-answers type="button" hidden>Show mock answers</button>
+  </header>
+
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">1.</span>
+    <h4 class="question-title">Draw a five-state process model. Label admission, dispatch, timeout, I/O request, I/O completion and exit.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><pre><code class="language-text">New     --admit---------&gt; Ready
+Ready   --dispatch------&gt; Running
+Running --timeout-------&gt; Ready
+Running --I/O request---&gt; Waiting
+Waiting --I/O complete--&gt; Ready
+Running --exit----------&gt; Terminated
+</code></pre>
+<p>Award 1 mark per correctly directed, labeled transition.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">2.</span>
+    <h4 class="question-title">Describe three categories of information in a PCB. Give an example in each category.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><div class="table-scroll" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Purpose and example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identification</td>
+<td>Identifies the process and relationships, for example PID or parent PID.</td>
+</tr>
+<tr>
+<td>Processor state</td>
+<td>Records execution state so the process can resume, for example the PC, registers or stack pointer.</td>
+</tr>
+<tr>
+<td>Control information</td>
+<td>Helps the OS manage and schedule the process, for example ready/blocked state, priority, mappings or open-file references.</td>
+</tr>
+</tbody>
+</table></div></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">3.</span>
+    <h4 class="question-title">A shell launches a command and waits for it. Explain fork returns, successful exec and the parent’s wait.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><ul>
+<li>fork returns zero to the child and the child’s PID to the parent. On failure it returns −1 in the caller and creates no child. <strong>(3)</strong></li>
+<li>The child execs the command, replacing its process image and preserving its PID. <strong>(2)</strong></li>
+<li>The parent waits for and collects the child’s termination status, releasing the zombie entry if the child already exited. <strong>(1)</strong></li>
+</ul></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">4.</span>
+    <h4 class="question-title">Compare long-, medium- and short-term scheduling by decision and purpose.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><ul>
+<li><strong>Long-term:</strong> decides which jobs to admit, controlling the number and mix of active jobs.</li>
+<li><strong>Medium-term:</strong> chooses processes to suspend or resume, for example to relieve memory pressure.</li>
+<li><strong>Short-term:</strong> chooses a ready task to run next, responding frequently to events such as timer expiry or blocking.</li>
+</ul></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">5.</span>
+    <h4 class="question-title">Name four process image elements or regions. Distinguish an orphan from a zombie.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>Code stores instructions. The data region stores global/static variables. The heap holds dynamic allocations. A stack stores call frames and local variables. <strong>(4)</strong></p>
+<p>An orphan is a live child whose parent exited. A zombie has terminated but still has an exit status awaiting collection. <strong>(2)</strong></p></div>
+  </details>
+</div>
+</article>
+<article class="mock" id="cat-3">
+  <header class="mock-head">
+    <div><h3>Mock 3 · IPC, pipes and synchronization</h3><p class="meta">Lectures 7–8 · 35 minutes · 30 marks</p></div>
+    <button class="toggle" data-mock-answers type="button" hidden>Show mock answers</button>
+  </header>
+
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">1.</span>
+    <h4 class="question-title">Compare shared memory with message passing by mechanism, synchronization and typical use.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><div class="table-scroll" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Shared memory</th>
+<th>Message passing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mechanism</td>
+<td>Processes access the same mapped region.</td>
+<td>Send and receive transfer messages via an IPC mechanism.</td>
+</tr>
+<tr>
+<td>Synchronization</td>
+<td>Processes explicitly coordinate access, for example with a mutex.</td>
+<td>Blocking or rendezvous calls can coordinate delivery. Applications still manage shared protocol state.</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Fast exchanges of common data on one system.</td>
+<td>Isolated address spaces and networked services.</td>
+</tr>
+</tbody>
+</table></div></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">2.</span>
+    <h4 class="question-title">Explain how a shell connects a producer’s stdout to a consumer’s stdin and ensures the consumer sees EOF.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><ol>
+<li>The parent calls pipe to obtain a read end and a write end.</li>
+<li>It forks both children so they inherit the descriptors.</li>
+<li>The producer duplicates the write end onto descriptor 1.</li>
+<li>The consumer duplicates the read end onto descriptor 0.</li>
+<li>Each child closes its original pipe descriptors after duplication, then runs its command. The parent closes both ends before waiting.</li>
+<li>EOF occurs after the final write descriptor closes and the consumer drains buffered bytes.</li>
+</ol></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">3.</span>
+    <h4 class="question-title">Design a bounded producer–consumer buffer with three semaphores. Give the producer and consumer operation order.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>Initialize <strong>empty = N</strong>, <strong>full = 0</strong> and <strong>mutex = 1</strong>. <strong>(3)</strong></p>
+<pre><code class="language-text">Producer: wait(empty) → wait(mutex) → insert → post(mutex) → post(full)
+Consumer: wait(full)  → wait(mutex) → remove → post(mutex) → post(empty)
+</code></pre>
+<p>Give 1 mark per sequence and 1 for explaining that the mutex protects the buffer while empty and full prevent underflow and overflow. Acquire the slot semaphore before the mutex so a waiter does not block the other side’s buffer access.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">4.</span>
+    <h4 class="question-title">Show a lost update when two threads add 20 and 30 to a shared value of 100. Explain the fix.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>Both threads load 100. The first calculates and stores 120. The second calculates 130 from its earlier read of 100 and stores it. The final 130 loses the first update. The serial result should be 150. <strong>(4)</strong></p>
+<p>Hold the same mutex around each entire read–modify–write operation, or use an appropriate atomic add. <strong>(2)</strong></p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">5.</span>
+    <h4 class="question-title">Explain deadlock, livelock and starvation, giving an example for each.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><ul>
+<li><strong>Deadlock:</strong> A holds lock X and waits for Y while B holds Y and waits for X. Neither advances.</li>
+<li><strong>Livelock:</strong> both tasks repeatedly release their first lock and retry in step, so their activity produces no completed operation.</li>
+<li><strong>Starvation:</strong> a low-priority job never gets scheduled under a sustained flow of higher-priority jobs, while those jobs complete.</li>
+</ul></div>
+  </details>
+</div>
+</article>
+<article class="mock" id="cat-4">
+  <header class="mock-head">
+    <div><h3>Mock 4 · Threads, sockets and RPC</h3><p class="meta">Lectures 9–11 and socket notes · 35 minutes · 30 marks</p></div>
+    <button class="toggle" data-mock-answers type="button" hidden>Show mock answers</button>
+  </header>
+
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">1.</span>
+    <h4 class="question-title">Name three resources shared by threads in one process and three kinds of state kept per thread.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>Shared: executable code, heap/global data, and open files. Per thread: program counter, register set and stack. A thread ID is another valid per-thread example.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">2.</span>
+    <h4 class="question-title">A TCP client at 192.0.2.10:51000 connects to 198.51.100.20:8080. Explain the addresses, ports and server accept step.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><ul>
+<li>IP addresses identify the client and server network endpoints and allow packets to be routed. <strong>(2)</strong></li>
+<li>Port 51000 is the client-side endpoint in this example. Port 8080 identifies the server’s listening service. <strong>(2)</strong></li>
+<li>The server accepts the connection and uses a separate connected socket for data exchange. Its listening socket remains available for further connections. <strong>(2)</strong></li>
+</ul></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">3.</span>
+    <h4 class="question-title">Trace a synchronous call to a remote getTime procedure through both stubs.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><ol>
+<li>Client application calls the client stub.</li>
+<li>The client stub encodes the operation and arguments.</li>
+<li>Transport sends the request to the server endpoint and the client awaits a response.</li>
+<li>The server stub decodes it and invokes getTime.</li>
+<li>The server stub encodes the result and sends the reply.</li>
+<li>The client stub decodes the reply and returns the result to its caller.</li>
+</ol></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">4.</span>
+    <h4 class="question-title">Compare TCP and UDP by connection setup, data representation and delivery behavior.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><div class="table-scroll" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>TCP</th>
+<th>UDP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td>Connection establishment.</td>
+<td>Sends datagrams without a protocol handshake.</td>
+</tr>
+<tr>
+<td>Representation</td>
+<td>Byte stream. Application supplies message framing.</td>
+<td>Separate datagrams with message boundaries.</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>Ordered, reliable stream or a reported connection failure.</td>
+<td>Delivery, order and uniqueness require application-level handling when needed.</td>
+</tr>
+</tbody>
+</table></div></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">5.</span>
+    <h4 class="question-title">Explain three benefits of multithreading and how a Java waiting thread can safely wait for a shared condition.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p><strong>Benefits (3):</strong> improved responsiveness while another thread waits, convenient sharing within one address space, and parallel work on multiple cores. <strong>Coordination (3):</strong> enter the shared monitor with synchronized, call wait in a loop that checks the condition, and have the updating thread change the state and call notifyAll under the same monitor. A woken thread reacquires the monitor before rechecking.</p></div>
+  </details>
+</div>
+</article>
+<article class="mock" id="cat-5">
+  <header class="mock-head">
+    <div><h3>Mock 5 · Scheduling and memory</h3><p class="meta">Course outline and additional notes · 35 minutes · 30 marks</p></div>
+    <button class="toggle" data-mock-answers type="button" hidden>Show mock answers</button>
+  </header>
+
+<div class="question" data-marks="8">
+  <div class="question-head">
+    <span aria-hidden="true">1.</span>
+    <h4 class="question-title">Compare FCFS and SRTF for A(0, 8), B(1, 4), C(2, 2) and D(4, 1), where each pair is (arrival, CPU burst). Draw timelines and compute mean waiting and turnaround.</h4>
+    <span class="marks">8 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><pre><code class="language-text">FCFS  0 A 8 B 12 C 14 D 15
+SRTF  0 A 1 B 2 C  4 D 5 B 8 A 15
+</code></pre>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Process</th>
+<th style="text-align: right;">FCFS waiting</th>
+<th style="text-align: right;">FCFS turnaround</th>
+<th style="text-align: right;">SRTF waiting</th>
+<th style="text-align: right;">SRTF turnaround</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>D</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><strong>Mean</strong></td>
+<td style="text-align: right;"><strong>6.75</strong></td>
+<td style="text-align: right;"><strong>10.5</strong></td>
+<td style="text-align: right;"><strong>2.5</strong></td>
+<td style="text-align: right;"><strong>6.25</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Award 2 marks for each timeline and 1 per mean. SRTF improves both means in this case, while A waits longer.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">2.</span>
+    <h4 class="question-title">Walk through address translation with 1,024-byte pages. Virtual address 3,358 maps through a page table whose entry for page 3 points to frame 7.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>Divide 3,358 by 1,024. The page number is 3 and the offset is 286. <strong>(2)</strong> Look up page 3 in the page table to obtain frame 7, checking presence and access rights. <strong>(2)</strong> Combine frame base with the unchanged offset: 7 × 1,024 + 286 = <strong>7,454</strong>. <strong>(2)</strong></p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">3.</span>
+    <h4 class="question-title">With three initially empty frames, count FIFO and LRU faults for 7, 0, 1, 2, 0, 3, 0, 4. Show the hit/fault sequences.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><pre><code class="language-text">Reference   7 0 1 2 0 3 0 4
+FIFO        F F F F H F F F  = 7
+LRU         F F F F H F H F  = 6
+</code></pre>
+<p>FIFO evicts the oldest loaded page, so it evicts 0 at reference 3. LRU keeps 0 because it was just used and evicts 1 instead. Award 3 marks per policy including correct counts.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">4.</span>
+    <h4 class="question-title">Name four variable-partition placement policies and distinguish internal and external fragmentation.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>First fit chooses the first usable hole. Next fit resumes the search from its last position. Best fit chooses the smallest usable hole. Worst fit chooses the largest hole. <strong>(4)</strong> Internal fragmentation wastes space inside an allocation. External fragmentation scatters free space across separated holes. <strong>(2)</strong></p></div>
+  </details>
+</div>
+<div class="question" data-marks="4">
+  <div class="question-head">
+    <span aria-hidden="true">5.</span>
+    <h4 class="question-title">Describe how demand paging handles a legal access to a nonresident page.</h4>
+    <span class="marks">4 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><ol>
+<li>The MMU raises a page fault and enters the kernel.</li>
+<li>The OS checks the access, locates its backing data and finds a frame, evicting a victim if needed.</li>
+<li>The OS loads or initializes the page and updates the page table and translation cache as needed.</li>
+<li>The task can resume and retry the instruction.</li>
+</ol></div>
+  </details>
+</div>
+</article>
+<article class="mock" id="cat-6">
+  <header class="mock-head">
+    <div><h3>Mock 6 · I/O, files and kernel design</h3><p class="meta">Course outline and additional notes · 35 minutes · 30 marks</p></div>
+    <button class="toggle" data-mock-answers type="button" hidden>Show mock answers</button>
+  </header>
+
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">1.</span>
+    <h4 class="question-title">Compare programmed, interrupt-driven and DMA I/O by CPU involvement.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><ul>
+<li>In programmed I/O, the CPU polls status and explicitly moves data through controller registers.</li>
+<li>In interrupt-driven I/O, the CPU can do other work while the device operates and respond to an interrupt when service is needed. The CPU can still handle data movement.</li>
+<li>With DMA, the CPU sets the device operation, buffer address, direction and length. A controller transfers the block and normally interrupts when complete.</li>
+</ul></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">2.</span>
+    <h4 class="question-title">Compare contiguous and linked file allocation, including growth and random access. Distinguish a file attribute from an open mode.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><ul>
+<li><strong>Contiguous:</strong> adjacent blocks support direct indexing and fast sequential access. Growing a file may require relocation or another extent. <strong>(2)</strong></li>
+<li><strong>Linked:</strong> each block refers to the next. Growing is easier, but random access generally needs a link traversal. <strong>(2)</strong></li>
+<li>An <strong>attribute</strong> is metadata such as owner or size. An <strong>open mode</strong> selects permitted operations for a handle, for example read-only or append. <strong>(2)</strong></li>
+</ul></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">3.</span>
+    <h4 class="question-title">Design the minimum software components for a preemptive multitasking kernel. Explain how one time slice ends.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>Use a task table with saved contexts, a ready queue with a scheduler/dispatcher, and event queues with interrupt handlers. Initialize memory, task state, queues and the timer at boot. On timer expiry, save the current context, requeue a still-runnable task and dispatch the next eligible one. A waiting task is woken through the relevant event or I/O completion.</p>
+<p>Award 3 marks for components, 1 for initialization and 2 for the timer sequence.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">4.</span>
+    <h4 class="question-title">Compare an SMP computer and a cluster by memory, OS arrangement and typical use.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>An SMP machine has processors sharing main memory and generally one OS instance. It is suited to tightly coupled workloads sharing data. A cluster has nodes with their own local memory and OS instances communicating over a network. It is suited to scale-out or failover. Award 2 marks for each comparison dimension.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">5.</span>
+    <h4 class="question-title">A disk head at cylinder 40 has requests in arrival order 10, 50, 20, 55. Give FCFS and SSTF orders and total travel, assuming all requests are already pending.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><ul>
+<li><strong>FCFS:</strong> 40 → 10 → 50 → 20 → 55. Travel = 30 + 40 + 30 + 35 = <strong>135 cylinders</strong>. <strong>(2)</strong></li>
+<li><strong>SSTF:</strong> 40 → 50 → 55 → 20 → 10. Travel = 10 + 5 + 35 + 10 = <strong>60 cylinders</strong>. <strong>(2)</strong></li>
+<li>If each dispatch finds only one pending request, both policies select that request, since there is nothing to reorder. <strong>(2)</strong></li>
+</ul></div>
+  </details>
+</div>
+</article>
+<article class="mock" id="cat-7">
+  <header class="mock-head">
+    <div><h3>Mock 7 · CPU scheduling and classical synchronization</h3><p class="meta">Course outline and lectures · 35 minutes · 30 marks</p></div>
+    <button class="toggle" data-mock-answers type="button" hidden>Show mock answers</button>
+  </header>
+
+<div class="question" data-marks="8">
+  <div class="question-head">
+    <span aria-hidden="true">1.</span>
+    <h4 class="question-title">Run round robin with quantum 2 for A(0,5), B(1,3) and C(3,2), using arrival and CPU burst pairs. Show the schedule and calculate mean waiting and response times.</h4>
+    <span class="marks">8 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><pre><code class="language-text">0 A 2 B 4 A 6 C 8 B 9 A 10
+</code></pre>
+<p>At time 2 the ready queue holds B then A. C arrives during B's slice and joins behind A. At time 4, B rejoins behind C. <strong>(4)</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th style="text-align: right;">Finish</th>
+<th style="text-align: right;">Waiting</th>
+<th style="text-align: right;">First run</th>
+<th style="text-align: right;">Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mean waiting = <strong>13/3</strong>. Mean response = <strong>4/3</strong>. <strong>(4)</strong></p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">2.</span>
+    <h4 class="question-title">Explain the four necessary conditions for deadlock and give two ways to break a condition.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><ul>
+<li>Mutual exclusion, hold and wait, no preemption, and circular wait must coexist. <strong>(4)</strong></li>
+<li>Impose one lock acquisition order to break circular wait. Require a task to request all resources together before proceeding to break hold and wait. <strong>(2)</strong></li>
+</ul></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">3.</span>
+    <h4 class="question-title">Compare scheduling starvation with priority inversion. Explain how OS policy can address each.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>Starvation is repeated denial of CPU or a resource while other tasks advance. Aging can raise the waiting task’s effective priority. Priority inversion occurs when a high-priority task waits for a lock held by a lower-priority task. A medium-priority runnable task can prolong the delay by preempting the lock holder. Priority inheritance temporarily raises the owner’s priority. Award credit for defining both, giving the locking scenario and explaining each mitigation.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">4.</span>
+    <h4 class="question-title">State the correctness rules for readers–writers and describe a fair design.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>Multiple readers can read concurrently. A writer requires exclusive access, even with respect to readers. An implementation can queue arrivals and coordinate admission using a mutex and condition variables. When an earlier writer waits, later readers queue behind it, while neighboring queued readers can be admitted together where the policy allows. Update counters and wake eligible waiters under synchronization.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="4">
+  <div class="question-head">
+    <span aria-hidden="true">5.</span>
+    <h4 class="question-title">Explain how ordering forks prevents dining-philosophers deadlock. Name one property that still requires separate attention.</h4>
+    <span class="marks">4 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>Give forks distinct ranks and require each philosopher to take the lower-ranked one first. A circular chain would require strictly increasing ranks all the way around and back to its starting rank, which is impossible. <strong>(3)</strong> Starvation freedom still depends on fairness in lock admission. <strong>(1)</strong></p></div>
+  </details>
+</div>
+</article>
+<article class="mock" id="cat-8">
+  <header class="mock-head">
+    <div><h3>Mock 8 · Virtual memory and page-table implementation</h3><p class="meta">Course outline and additional notes · 35 minutes · 30 marks</p></div>
+    <button class="toggle" data-mock-answers type="button" hidden>Show mock answers</button>
+  </header>
+
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">1.</span>
+    <h4 class="question-title">A 32-bit virtual address space uses 4 KiB pages and 4-byte page table entries. Find the offset bits, virtual page number bits and size of one single-level table.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>4 KiB = 2¹² bytes, so the offset uses <strong>12 bits</strong>. The page number uses <strong>20 bits</strong>, giving 2²⁰ possible pages. A flat table uses 2²⁰ × 4 bytes = <strong>4 MiB</strong> per address space. Award 2 marks per result with reasoning.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">2.</span>
+    <h4 class="question-title">A segment has base 8,192 and limit 1,024 bytes. Translate offsets 768 and 1,024 and explain the protection check.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>The valid offsets are 0 through 1,023. Offset 768 produces physical address <strong>8,960</strong>. Offset 1,024 equals the segment length and is outside the range, so it raises a protection fault. An implementation can also enforce segment permissions. Award 2 marks for the bound, 2 for the valid address and 2 for the invalid access.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">3.</span>
+    <h4 class="question-title">Trace second-chance replacement with frames [A, B, C], reference bits [1, 1, 0] and the hand at A. Requests D and E are both misses. Set a newly accessed page’s bit to 1.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>For D, clear A and B's bits, then replace C because its bit is zero. Frames become [A, B, D], bits [0, 0, 1], hand at A. For E, A has a clear bit so replace it. Frames become <strong>[E, B, D]</strong>, bits <strong>[1, 0, 1]</strong>, hand at <strong>B</strong>. Award 3 marks per miss.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">4.</span>
+    <h4 class="question-title">Explain a TLB miss, a valid nonresident page fault and a write to a copy-on-write page.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><ul>
+<li>A TLB miss triggers translation lookup. If the mapping is present and permitted, refill translation state and continue.</li>
+<li>A legal access to a nonresident page enters the kernel, which obtains a frame and fetches or initializes the page.</li>
+<li>A copy-on-write access traps when a process writes a protected shared mapping. The kernel can make a private copy, update that process’s mapping and resume the write.</li>
+</ul></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">5.</span>
+    <h4 class="question-title">Describe thrashing, two signs and two kernel actions to reduce it.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>Thrashing is excessive paging when available frames cannot hold the active working sets. <strong>(2)</strong> Signs include sustained high page-fault and paging I/O rates and low useful CPU throughput. <strong>(2)</strong> The OS can reduce the multiprogramming level or reallocate more frames to a process that needs them. <strong>(2)</strong></p></div>
+  </details>
+</div>
+</article>
+<article class="mock" id="cat-9">
+  <header class="mock-head">
+    <div><h3>Mock 9 · File systems, disks, clocks and power</h3><p class="meta">Course outline and additional notes · 35 minutes · 30 marks</p></div>
+    <button class="toggle" data-mock-answers type="button" hidden>Show mock answers</button>
+  </header>
+
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">1.</span>
+    <h4 class="question-title">Compare SCAN and LOOK. For both, give head travel from cylinder 40 moving upward, with pending requests 10, 20, 50 and 55 and a maximum cylinder of 99. Stop once all requests are serviced.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p><strong>SCAN:</strong> 40 → 50 → 55 → 99 → 20 → 10. Travel = 59 + 89 = <strong>148 cylinders</strong>. <strong>(3)</strong></p>
+<p><strong>LOOK:</strong> 40 → 50 → 55 → 20 → 10. Travel = 15 + 45 = <strong>60 cylinders</strong>. LOOK reverses at the last pending request, while SCAN reaches the boundary when it must reverse. <strong>(3)</strong></p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">2.</span>
+    <h4 class="question-title">Explain the roles of directory entries, inodes and open file descriptions. Compare hard and symbolic links.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>A directory entry associates a name with a file identifier. An inode stores file metadata and mappings to data blocks. The open file description maintains open state such as the current position and status flags. <strong>(3)</strong> A hard link adds a name for the same inode. A symbolic link contains a path and may dangle. <strong>(3)</strong></p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">3.</span>
+    <h4 class="question-title">Explain crash consistency, journaling and why journaling differs from a backup.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>A crash can interrupt updates that are intended to change several structures together, for example a directory entry and free-space metadata. Journaling records transactional metadata changes and a commit state so recovery can replay committed updates according to the file system’s rules. A backup retains independent copies to recover deleted files or lost media. A journal does not offer that independent copy. Award 2 marks each for the problem, journal mechanism and backup distinction.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">4.</span>
+    <h4 class="question-title">Give two uses of OS timers. Explain which clock to use for a five-second timeout and why.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>A timer can trigger time-slice preemption and wake a sleeping task when a deadline is reached. <strong>(4)</strong> Measure the timeout using a monotonic clock so a calendar-time correction does not shorten or extend elapsed time. <strong>(2)</strong></p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">5.</span>
+    <h4 class="question-title">Compare CPU idle states and voltage/frequency scaling. Give an example of a latency–energy trade-off.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>Idle states reduce power when work is absent. Deeper states can save more energy at the cost of longer wake-up latency. Voltage/frequency scaling changes the CPU’s operating point while it works, trading completion time against power use. An interactive task or tight deadline favors settings with short wake-up or completion time, while a long idle period may justify deeper sleep. Award 2 marks per explanation and 2 for the example.</p></div>
+  </details>
+</div>
+</article>
+<article class="mock" id="cat-10">
+  <header class="mock-head">
+    <div><h3>Mock 10 · Kernel, distributed systems and case studies</h3><p class="meta">Course outline and additional notes · 35 minutes · 30 marks</p></div>
+    <button class="toggle" data-mock-answers type="button" hidden>Show mock answers</button>
+  </header>
+
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">1.</span>
+    <h4 class="question-title">Design a blocking receive for a multitasking kernel. Explain the ready-list and wait-queue updates and how to prevent a lost wake-up.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>Under the mailbox lock, the receiver checks for a message. If empty, it joins the wait queue and marks itself blocked using a scheduler operation that releases the lock and blocks as one coordinated transition. A sender enqueues a message and moves any eligible waiter to ready under the same synchronization. When dispatched, the receiver rechecks the condition before removing a message. Keeping the state and queue transitions coordinated closes the race between checking and sleeping.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">2.</span>
+    <h4 class="question-title">Compare UMA and NUMA and explain two multiprocessor design tensions.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>UMA offers roughly uniform shared-memory access time. NUMA retains shared addressability, but accesses to remote memory take longer. <strong>(2)</strong> Balancing runnable work can conflict with preserving cache and NUMA locality. A global ready queue simplifies choosing the next task but can become a contention point, while per-CPU queues need balancing. <strong>(4)</strong></p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">3.</span>
+    <h4 class="question-title">Two nodes start with Lamport clocks at zero. X performs a local event and sends to Y. Y performs two local events before receiving, then sends a reply. Find all timestamps through X receiving the reply.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>X's local event is <strong>1</strong> and its send is <strong>2</strong>. Y's local events are <strong>1</strong> and <strong>2</strong>. Y receives with max(2,2) + 1 = <strong>3</strong> and replies with <strong>4</strong>. X receives with max(2,4) + 1 = <strong>5</strong>. Award 2 marks per group of events. Matching timestamps for independent events do not imply that they influenced each other.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">4.</span>
+    <h4 class="question-title">Compare UNIX/Linux and Windows for process creation, I/O and authorization.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><ul>
+<li><strong>Process creation:</strong> a UNIX shell may fork then exec, while CreateProcess creates a Windows process and its primary thread.</li>
+<li><strong>I/O:</strong> UNIX/Linux commonly uses descriptor-based I/O and VFS abstractions. Windows drivers commonly receive I/O request packets through the I/O manager.</li>
+<li><strong>Authorization:</strong> UNIX/Linux can check identities against permission bits and ACLs, while Windows can compare token identity and privileges with object security and access rules.</li>
+</ul></div>
+  </details>
+</div>
+<div class="question" data-marks="6">
+  <div class="question-head">
+    <span aria-hidden="true">5.</span>
+    <h4 class="question-title">Why can a remote timeout happen even after an operation succeeds? Explain two design measures that help a client avoid repeating side effects.</h4>
+    <span class="marks">6 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>A server may commit a request and then crash or lose the reply. The client cannot infer completion from a timeout. <strong>(2)</strong> Make operations idempotent where possible, for example setting a value instead of incrementing it blindly. Or assign a request ID and durably store the result with the effect so a duplicate gets the same result. <strong>(4)</strong></p></div>
+  </details>
+</div>
+</article>
+  </div>
+</section>
+<section id="long-answers">
+  <div class="wrap">
+    <h2>Long-answer practice</h2>
+    <p>Practise writing a complete explanation, then use the model answer to check your points.</p>
+    <article class="mock" aria-label="Long-answer questions">
+<div class="question" data-marks="10">
+  <div class="question-head">
+    <span aria-hidden="true">A.</span>
+    <h3 class="question-title">Outline the lifecycle of a process, from creation to collection. Include the PCB, state changes and the UNIX calls involved.</h3>
+    <span class="marks">10 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><ol>
+<li>A parent can create a child with fork. The kernel assigns a PID and initializes its process record.</li>
+<li>The child has an independent virtual address space after fork and inherits relevant file descriptors.</li>
+<li>An admitted process enters the ready queue.</li>
+<li>Dispatch restores the process context so it can execute.</li>
+<li>The child can load a new program with exec, updating its process image while keeping its PID.</li>
+<li>A timer can preempt it and return it to ready.</li>
+<li>Waiting for I/O changes it from running to waiting, then back to ready when the event completes.</li>
+<li>At exit, the kernel frees most resources and holds the status.</li>
+<li>An exited child whose status is still pending is a zombie.</li>
+<li>The parent collects status with wait or waitpid, allowing the kernel to remove the remaining entry.</li>
+</ol></div>
+  </details>
+</div>
+<div class="question" data-marks="10">
+  <div class="question-head">
+    <span aria-hidden="true">B.</span>
+    <h3 class="question-title">Compare TCP sockets with an RPC interface for a date service. Describe server operations, a synchronous RPC path and what a timeout tells the client.</h3>
+    <span class="marks">10 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><ul>
+<li><strong>Socket implementation (4):</strong> the server binds and listens on a known port, accepts a connection, writes a date string framed as a line, then closes the connected socket. The client connects to the endpoint and reads that line.</li>
+<li><strong>RPC path (4):</strong> the client calls getDate. Its stub encodes the procedure name and arguments, sends the request, and decodes the reply. The server stub decodes the request, calls the implementation and encodes its return value.</li>
+<li><strong>Timeout (2):</strong> the client knows it received no timely response. The server could have executed the operation and lost the reply. The date lookup has no write side effect, but operations that change state may need duplicate detection when retried.</li>
+</ul></div>
+  </details>
+</div>
+<div class="question" data-marks="8">
+  <div class="question-head">
+    <span aria-hidden="true">C.</span>
+    <h3 class="question-title">Compare user-level and kernel-level thread management. Explain how mapping affects parallelism and blocking.</h3>
+    <span class="marks">8 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>User-level management puts scheduling and bookkeeping in a user-space runtime, often making switches cheap. Kernel-supported threads are scheduled by the OS and can execute independently. <strong>(4)</strong> Many-to-one binds several user threads to one kernel thread, so a blocking syscall on that kernel thread can stop all of them and only one executes at a time. One-to-one can run threads in parallel and permit others to proceed when one blocks. Many-to-many can multiplex user threads across multiple kernel threads. <strong>(4)</strong></p></div>
+  </details>
+</div>
+<div class="question" data-marks="8">
+  <div class="question-head">
+    <span aria-hidden="true">D.</span>
+    <h3 class="question-title">Explain why cache improves average memory access time. Describe what is stored beside each data line and how a read hit is recognized.</h3>
+    <span class="marks">8 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><ol>
+<li>Registers and caches are small and fast. Main memory is larger and slower, while secondary storage is larger still. A hierarchy gets much of the speed of upper levels for a lower overall cost. <strong>(2)</strong></li>
+<li>Temporal locality is reuse of recently accessed items. Spatial locality is access to nearby addresses. Cache lines make use of both. <strong>(2)</strong></li>
+<li>A line includes a <strong>data block</strong> and <strong>tag/control metadata</strong>, such as a valid bit and, in a write-back cache, a dirty bit. <strong>(2)</strong></li>
+<li>For a set-indexed cache, split the address into tag, index and offset. Select the set by index, compare the tag against valid entries and use the offset to select bytes from the matching block. On a miss, fetch the block from a lower level. <strong>(2)</strong></li>
+</ol>
+<pre><code class="language-text">Address  [ tag | index | offset ]
+                  ↓
+Cache set [ valid + tag | data block ]
+             compare        ↓
+                         select bytes
+</code></pre></div>
+  </details>
+</div>
+<div class="question" data-marks="8">
+  <div class="question-head">
+    <span aria-hidden="true">E.</span>
+    <h3 class="question-title">Design a bounded buffer with a monitor. Explain when each caller blocks, how it resumes and how the lock protects queue state.</h3>
+    <span class="marks">8 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>A monitor serializes accesses to the queue and count. The producer enters and waits while the queue is full on a condition such as notFull. Waiting releases the monitor lock. On returning, the producer holds the lock again and rechecks the condition. It inserts an item, updates the count, signals notEmpty and releases the lock. The consumer waits similarly on notEmpty while empty, removes an item under the lock, signals notFull and releases the lock. Use while loops because another thread may change the condition before a woken waiter reacquires the lock.</p>
+<p>Award 2 marks for mutual exclusion, 2 per operation and 2 for releasing/reacquiring the lock and rechecking the condition.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="8">
+  <div class="question-head">
+    <span aria-hidden="true">F.</span>
+    <h3 class="question-title">Trace a DMA transfer and explain buffering, caching and spooling with one example each.</h3>
+    <span class="marks">8 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>The driver programs a buffer address, direction and count. The device’s DMA engine transfers bytes between device and memory while the CPU can schedule other work. The device interrupts on completion, and the driver checks status, finalizes the request and wakes any waiting task. <strong>(5)</strong> Buffering can absorb audio input bursts. Caching can serve a repeated read from RAM. Spooling can queue jobs for a single printer. <strong>(3)</strong></p></div>
+  </details>
+</div>
+<div class="question" data-marks="8">
+  <div class="question-head">
+    <span aria-hidden="true">G.</span>
+    <h3 class="question-title">Compare a network OS with a distributed OS. Describe two requirements for coordinating machines without depending on shared physical memory.</h3>
+    <span class="marks">8 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>A network OS offers services across distinct machines, often requiring the user or application to select a remote host or service. A distributed OS aims to provide a unified view and hide details such as the resource’s location when possible. <strong>(4)</strong> Examples of coordination requirements include communicating through messages with serialization and addressing, and dealing with partial failures through timeouts plus carefully designed retries. Other defensible examples include consistency of replicated state or coordination without assuming perfectly synchronized clocks. <strong>(4)</strong></p></div>
+  </details>
+</div>
+<div class="question" data-marks="8">
+  <div class="question-head">
+    <span aria-hidden="true">H.</span>
+    <h3 class="question-title">Compare two-level and single-level directories and explain four file management responsibilities.</h3>
+    <span class="marks">8 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>A single-level directory places all files in one namespace, keeping lookup simple but creating naming conflicts. A two-level directory has a master directory of user directories, permitting two users to choose the same filename. Cross-user sharing needs a mechanism to refer to another namespace. <strong>(4)</strong> File management responsibilities include creating/deleting files and directories, interpreting names and paths, allocating/reclaiming disk blocks, and enforcing access permissions. <strong>(4)</strong></p></div>
+  </details>
+</div>
+<div class="question" data-marks="10">
+  <div class="question-head">
+    <span aria-hidden="true">I.</span>
+    <h3 class="question-title">Describe how a kernel handles a timer interrupt and an I/O-completion interrupt. Explain where a context switch can occur.</h3>
+    <span class="marks">10 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>The processor enters the kernel through the corresponding interrupt vector while preserving enough state to resume. The kernel acknowledges the source and captures any necessary context. For a timer, it updates accounting and handles expirations. If a slice ran out, it can move the current runnable task to ready and request rescheduling. For I/O completion, the handler records the result and makes the blocked requester eligible to run. Lengthy work may be deferred. At a safe scheduling point the kernel chooses a task. If the selected task differs from the interrupted one, the dispatcher saves/restores execution state and may switch address spaces. The kernel then returns to the selected context.</p>
+<p>Award 2 marks for entry/acknowledgment, 2 per interrupt path, 2 for scheduling and 2 for context handling and return.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="10">
+  <div class="question-head">
+    <span aria-hidden="true">J.</span>
+    <h3 class="question-title">Describe a small Java date server. Use a listening socket, explain what accept returns, and show how resources are released.</h3>
+    <span class="marks">10 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><pre><code class="language-java">import java.io.IOException;
+import java.io.PrintWriter;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.time.Instant;
+
+class DateServer {
+    public static void main(String[] args) throws IOException {
+        try (ServerSocket listener = new ServerSocket(6013)) {
+            while (true) {
+                try (Socket client = listener.accept();
+                     PrintWriter writer = new PrintWriter(client.getOutputStream(), true)) {
+                    writer.println(Instant.now());
+                }
+            }
+        }
+    }
+}
+</code></pre>
+<p>The listener binds port 6013 and receives requests. The accept call can block and returns a separate connected socket for one client. The writer sends one newline-terminated value and auto-flushes on println. The inner resources close after each response and the listener closes when its block exits. This minimal server handles clients sequentially. A worker pool could handle multiple active clients with bounded concurrency.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="8">
+  <div class="question-head">
+    <span aria-hidden="true">K.</span>
+    <h3 class="question-title">Use a two-level page table example to explain why sparse virtual address spaces can save memory. Give one performance cost and one mitigation.</h3>
+    <span class="marks">8 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>Split the virtual page number into a directory index and a second-level index. The first index selects a directory entry. For a populated range, that entry refers to a second-level page table. The second index selects a page-table entry containing the frame and flags. The unchanged offset selects the byte. Unused address ranges can lack second-level tables entirely. An uncached translation may require multiple memory accesses for the walk. A TLB caches translations so repeated accesses often avoid the walk. Award 4 marks for translation, 2 for sparse allocation and 2 for performance and mitigation.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="8">
+  <div class="question-head">
+    <span aria-hidden="true">L.</span>
+    <h3 class="question-title">Use a failure scenario to explain why a multi-step file creation needs crash recovery. Describe what the file system checks after reboot.</h3>
+    <span class="marks">8 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>A new file may require setting an allocation bit, initializing metadata and adding a directory entry. A crash between these actions could leave allocated space unreachable or an entry referring to incomplete metadata. A journaling file system records the intended metadata transaction and a commit marker before treating it as committed. Recovery checks journal integrity and commits, replays committed work according to its protocol and ignores incomplete transactions. A consistency checker can also inspect references, bitmaps and link counts. Award 4 marks for explaining the partial update problem and 4 for recovery.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="8">
+  <div class="question-head">
+    <span aria-hidden="true">M.</span>
+    <h3 class="question-title">Compare failure recovery for an SMP core and a failed cluster node. Explain the roles and limits of failure detection and failover.</h3>
+    <span class="marks">8 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>An SMP system has one shared OS and address space for core coordination, so recovery depends on the architecture and fault scope. A hardware fault in shared resources may affect the entire machine. In a cluster, a different node may take over a service if state is replicated or otherwise accessible. Heartbeats provide evidence of availability, but a missed heartbeat can also mean delay or a partition. A failover design uses a coordination rule to avoid multiple nodes acting as exclusive leader, for example a quorum-backed lease under the required timing assumptions. Award 2 marks for each distinction and 4 for detection and safe failover reasoning.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="8">
+  <div class="question-head">
+    <span aria-hidden="true">N.</span>
+    <h3 class="question-title">A service should read records but only a separate administrator should edit them. Describe how to enforce this on UNIX/Linux and Windows and give two common verification steps.</h3>
+    <span class="marks">8 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>On UNIX/Linux, run the service with a dedicated account and grant read access through group permissions or a suitable ACL. Grant write permission only to the administrative role. On Windows, run the service with a dedicated account and give its token read access through the file object's DACL while restricting write rights to the intended administrators. Verify by testing an ordinary service-account read and denied write, as well as an authorized administrative update. Review object ownership and inherited permissions or ACLs to ensure the configured restrictions apply. Award 3 marks per platform and 2 for verification.</p></div>
+  </details>
+</div>
+<div class="question" data-marks="8">
+  <div class="question-head">
+    <span aria-hidden="true">O.</span>
+    <h3 class="question-title">Compare file-backed memory and private memory in UNIX/Linux and Windows. Explain why two processes can use the same virtual address safely.</h3>
+    <span class="marks">8 marks</span>
+  </div>
+  <details class="answer">
+    <summary><span class="expand">Reveal model answer</span><span class="collapse">Hide model answer</span></summary>
+    <div class="response"><p>Both systems use per-process virtual address spaces. The same numerical address in two processes can translate to different physical frames because the active page tables differ. File-backed mappings tie a region to file contents and can share physical pages where mapping permissions and semantics allow. Private anonymous memory is associated with a process’s address space and is normally initialized without file contents. Linux provides mmap for mapping files and anonymous regions. Windows applications can use file mapping objects and mapped views for file-backed memory, and VirtualAlloc for private allocations. Award 2 marks for address isolation, 2 for each backing type and 2 for platform examples.</p></div>
+  </details>
+</div></article>
+  </div>
+</section>
+<section id="sources" class="sources">
+  <div class="wrap">
+    <h2>Past papers and sources</h2>
+    <h3>Supplied material</h3>
+<ul>
+<li><strong>COSC 428 Operating Systems Design Outline</strong> and lectures 1–11, covering OS concepts, computer-system architecture, OS structure, processes, UNIX process calls, IPC, pipes, RPC and threads.</li>
+<li><strong>Socket in Computer Network</strong> and Jeff Chase’s <strong>Sockets and Client/Server Communication</strong>.</li>
+<li>Warren Toomey’s <strong>Advanced Topic in Operating Systems</strong> lecture notes, supplied as <strong>OS Design-notes additional.pdf</strong>.</li>
+</ul>
+<h3>Chuka University past papers</h3>
+<p>The review covers three distinct 2021 exams. An alternate March copy contains the same question set. The counts below track whether a topic appeared anywhere in each paper. A paper can count under several topics.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th style="text-align: center;">March</th>
+<th style="text-align: center;">September</th>
+<th style="text-align: center;">November</th>
+<th style="text-align: right;">Papers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OS services and system calls</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: right;">3 / 3</td>
+</tr>
+<tr>
+<td>Process lifecycle, PCBs or context switches</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: right;">3 / 3</td>
+</tr>
+<tr>
+<td>Threads or synchronization</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: right;">3 / 3</td>
+</tr>
+<tr>
+<td>IPC and RPC</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: right;">3 / 3</td>
+</tr>
+<tr>
+<td>I/O or device management</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: right;">3 / 3</td>
+</tr>
+<tr>
+<td>Multiprocessing or multicore execution</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: right;">3 / 3</td>
+</tr>
+<tr>
+<td>Memory management</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: right;">2 / 3</td>
+</tr>
+<tr>
+<td>Explicit CPU scheduling algorithms or scheduler types</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: right;">2 / 3</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><a href="https://repository.chuka.ac.ke/items/777f4409-ee4b-41eb-8261-ef44897ae956">25 March 2021 main exam</a></li>
+<li><a href="https://repository.chuka.ac.ke/server/api/core/bitstreams/4075335e-5a97-40a8-a9cc-3085b66ff462/content#page=1">24 September 2021 main exam PDF</a></li>
+<li><a href="https://repository.chuka.ac.ke/server/api/core/bitstreams/b487b051-8145-424b-8d86-ed85b7838557/content#page=1">1 November 2021 resit PDF</a></li>
+<li><a href="https://repository.chuka.ac.ke/bitstreams/c868665d-8b3b-4d8e-a78e-b1998daee02e/download">Alternate March copy</a></li>
+<li><a href="https://repository.chuka.ac.ke/browse/title?scope=2bc7f8c8-c25f-487b-843d-a624029b2538&amp;bbm.page=1&amp;startsWith=COSC%20428">Chuka University repository browse page</a></li>
+</ul>
+<h3>UNIX/Linux and Windows references</h3>
+<ul>
+<li><a href="https://man7.org/linux/man-pages/man2/fork.2.html">Linux fork manual</a> and <a href="https://docs.kernel.org/filesystems/vfs.html">Linux VFS documentation</a></li>
+<li>Microsoft Learn on <a href="https://learn.microsoft.com/en-us/windows/desktop/ProcThread/about-processes-and-threads">Windows processes and threads</a>, <a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/virtual-address-spaces">virtual address spaces</a>, <a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/i-o-request-packets">I/O request packets</a> and <a href="https://learn.microsoft.com/windows/win32/secauthz/interaction-between-threads-and-securable-objects">access checks</a></li>
+</ul>
+<h3>Distributed systems reference</h3>
+<ul>
+<li>Leslie Lamport, <a href="https://www.microsoft.com/en-us/research/publication/time-clocks-ordering-events-distributed-system/">Time, Clocks, and the Ordering of Events in a Distributed System</a>.</li>
+</ul>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><a href="#top">Back to top ↑</a> <a id="download-notes" href="https://github.com/its-abelle/Advance_Database/blob/main/cosc428/REVISION_NOTES.md" hidden>Markdown notes on GitHub</a></div></footer>
+<script>
+const answers = [...document.querySelectorAll(".answer")];
+const allAnswers = document.querySelector("#all-answers");
+const globalGroup = { button: allAnswers, answers, label: "all answers" };
+const mockGroups = [...document.querySelectorAll("[data-mock-answers]")].map(button => ({
+  button,
+  answers: [...button.closest(".mock").querySelectorAll(".answer")],
+  label: "mock answers"
+}));
+
+function updateButton(group) {
+  const allOpen = group.answers.every(answer => answer.open);
+  group.button.textContent = (allOpen ? "Hide " : "Show ") + group.label;
+}
+
+function bindAnswerGroup(group) {
+  group.button.addEventListener("click", () => {
+    const open = !group.answers.every(answer => answer.open);
+    for (const answer of group.answers) answer.open = open;
+    updateButton(group);
+  });
+  for (const answer of group.answers) {
+    answer.addEventListener("toggle", () => updateButton(group));
+  }
+  updateButton(group);
+  group.button.hidden = false;
+}
+
+if (location.protocol === "http:" || location.protocol === "https:") {
+  document.querySelector("#download-notes").hidden = false;
+}
+
+bindAnswerGroup(globalGroup);
+mockGroups.forEach(bindAnswerGroup);
+
+const transitions = {
+  New: { Admit: "Ready" },
+  Ready: { Dispatch: "Running" },
+  Running: { "Time slice ends": "Ready", "Request I/O": "Waiting", Exit: "Terminated" },
+  Waiting: { "I/O completes": "Ready" },
+  Terminated: {}
+};
+const stateDescriptions = {
+  New: "The OS is creating the process. Admit it to the ready queue.",
+  Ready: "The process can run as soon as the scheduler dispatches it.",
+  Running: "The process has the CPU. It can block for I/O, be preempted or exit.",
+  Waiting: "The process is blocked. I/O completion returns it to the ready queue.",
+  Terminated: "The process has finished. Reset to trace another execution."
+};
+const controls = document.querySelector(".sim-controls");
+const eventButtons = [...controls.querySelectorAll("[data-event]")];
+const stateLabels = [...document.querySelectorAll("[data-state]")];
+const reset = document.querySelector("#sim-reset");
+const stateStatus = document.querySelector("#sim-status");
+let state = "New";
+
+function showState(focusNext = false) {
+  for (const label of stateLabels) {
+    if (label.dataset.state === state) label.setAttribute("aria-current", "step");
+    else label.removeAttribute("aria-current");
+  }
+  for (const button of eventButtons) {
+    button.disabled = !Object.hasOwn(transitions[state], button.dataset.event);
+  }
+  reset.disabled = state === "New";
+  stateStatus.textContent = state + " · " + stateDescriptions[state];
+  if (focusNext) (eventButtons.find(button => !button.disabled) ?? reset).focus();
+}
+
+for (const button of eventButtons) {
+  button.addEventListener("click", () => {
+    state = transitions[state][button.dataset.event];
+    showState(true);
+  });
+}
+reset.addEventListener("click", () => {
+  state = "New";
+  showState(true);
+});
+showState();
+controls.hidden = false;
+</script>
+</body>
+</html>
